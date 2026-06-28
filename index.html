@@ -46,6 +46,17 @@ main{max-width:1200px;margin:0 auto;padding:20px 16px}
 .card[data-area="明洞"]{border-top:4px solid #FB8C00}
 .card[data-area="聖水洞"]{border-top:4px solid #8E24AA}
 .card[data-area="弘大"]{border-top:4px solid #E91E63}
+.card[data-area="安國"]{border-top:4px solid #795548}
+.card[data-area="梨泰院漢南"]{border-top:4px solid #00796B}
+.card[data-area="益善洞仁寺洞"]{border-top:4px solid #5D4037}
+.card[data-area="廣藏東大門"]{border-top:4px solid #C62828}
+.card[data-area="延南麻浦"]{border-top:4px solid #2E7D32}
+.card[data-area="龍山西村"]{border-top:4px solid #1565C0}
+.card[data-area="建大往十里"]{border-top:4px solid #6A1B9A}
+.card[data-area="米其林精選"]{border-top:4px solid #B8860B;background:linear-gradient(180deg,#FFFEF5 0%,#fff 60%)}
+.card[data-area="黑白大廚"]{border-top:4px solid #222;background:linear-gradient(180deg,#F8F8F8 0%,#fff 60%)}
+.badge-michelin{background:linear-gradient(135deg,#B8860B,#FFD700);color:#fff}
+.badge-bbc{background:linear-gradient(135deg,#1a1a1a,#555);color:#fff}
 .card-top{padding:14px 14px 8px;display:flex;justify-content:space-between;align-items:flex-start}
 .card-num{background:var(--blue);color:#fff;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7em;font-weight:800;flex-shrink:0}
 .badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
@@ -114,12 +125,12 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:0.8em;bo
 <div class="hero">
   <span class="flag">🇰🇷</span>
   <h1>首爾美食旅遊攻略 2026</h1>
-  <p>100家精選餐廳 · 江南 · 明洞 · 聖水洞 · 弘大 · 附地鐵交通指南</p>
+  <p>301家精選餐廳 · 13大商圈 · ⭐ 米其林星級 · 🍳 黑白大廚推薦 · 附地鐵交通指南</p>
   <div class="stats">
-    <div><div class="stat-n">100</div><div class="stat-l">精選餐廳</div></div>
-    <div><div class="stat-n">4</div><div class="stat-l">熱門商圈</div></div>
+    <div><div class="stat-n">301</div><div class="stat-l">精選餐廳</div></div>
+    <div><div class="stat-n">13</div><div class="stat-l">熱門商圈</div></div>
     <div><div class="stat-n">10+</div><div class="stat-l">美食類別</div></div>
-    <div><div class="stat-n">1</div><div class="stat-l">醫美診所</div></div>
+    <div><div class="stat-n">⭐🍳</div><div class="stat-l">米其林×黑白大廚</div></div>
   </div>
 </div>
 </header>
@@ -137,6 +148,15 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:0.8em;bo
     <button class="fb area" data-area="明洞" onclick="setArea(this)">🛍 明洞</button>
     <button class="fb area" data-area="聖水洞" onclick="setArea(this)">🏭 聖水洞</button>
     <button class="fb area" data-area="弘大" onclick="setArea(this)">🎸 弘大</button>
+    <button class="fb area" data-area="安國" onclick="setArea(this)">🥯 安國北村</button>
+    <button class="fb area" data-area="梨泰院漢南" onclick="setArea(this)">🌏 梨泰院漢南</button>
+    <button class="fb area" data-area="益善洞仁寺洞" onclick="setArea(this)">🏯 益善洞仁寺洞</button>
+    <button class="fb area" data-area="廣藏東大門" onclick="setArea(this)">🏮 廣藏東大門</button>
+    <button class="fb area" data-area="延南麻浦" onclick="setArea(this)">🌿 延南麻浦</button>
+    <button class="fb area" data-area="龍山西村" onclick="setArea(this)">🏰 龍山西村</button>
+    <button class="fb area" data-area="建大往十里" onclick="setArea(this)">🏗 建大往十里</button>
+    <button class="fb area" data-area="米其林精選" onclick="setArea(this)" style="background:linear-gradient(135deg,#B8860B,#FFD700);color:#fff;border-color:#B8860B">⭐ 米其林精選</button>
+    <button class="fb area" data-area="黑白大廚" onclick="setArea(this)" style="background:linear-gradient(135deg,#1a1a1a,#444);color:#fff;border-color:#222">🍳 黑白大廚</button>
   </div>
   <div class="filter-row">
     <span class="fl">類別：</span>
@@ -158,7 +178,7 @@ footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:0.8em;bo
 
 <main>
   <div class="sec-title">🍽 精選美食地圖</div>
-  <div class="count" id="countLabel">顯示 100 家餐廳</div>
+  <div class="count" id="countLabel">顯示 301 家餐廳</div>
   <div class="grid" id="grid"></div>
 
   <!-- SUBWAY MAP -->
@@ -463,6 +483,215 @@ const restaurants=[
   {id:98,name:'Antiques Coffee',kr:'앤티크커피',area:'弘大',cat:'cafe',emoji:'☕',desc:'爆紅極厚鮮奶油維也納咖啡',must:'Dirty Midnight 髒髒黑奶油咖啡',price:'₩7,500~',sub:'弘大入口站',exit:'3號出口步行4分鐘',map:'앤티크커피 연남'},
   {id:99,name:'Butter Book 弘大店',kr:'버터북 홍대',area:'弘大',cat:'dessert',emoji:'🍩',desc:'馬卡龍色系文青手工甜甜圈',must:'爆漿香草卡士達手工甜甜圈、調味乳',price:'₩4,500~',sub:'弘大入口站',exit:'7號出口步行6分鐘',map:'버터북 홍대'},
   {id:100,name:'Cafe Burano',kr:'카페부라노',area:'弘大',cat:'cafe',emoji:'🌅',desc:'弘大巨無霸美式韓風早午餐',must:'脆培根法式吐司組合、歐姆蛋捲',price:'₩12,000~',sub:'弘大入口站',exit:'1號出口步行5分鐘',map:'카페부라노 홍대'},
+  {id:101,name:'LONDON BAGEL MUSEUM 安國店',kr:'런던베이글뮤지엄 안국점',area:'安國',cat:'cafe',emoji:'🥯',desc:'🏆 韓國Catch Table排隊APP No.1！英式傳統發酵貝果 · 排隊2小時以上仍值得',must:'火腿奶油貝果（Jambon Butter）、楓糖山核桃奶油乳酪貝果、馬鈴薯起司貝果（售罄快）',price:'₩3,800~5,500',sub:'安國站（3號線）',exit:'3號出口步行約5分鐘',map:'런던베이글뮤지엄 안국점'},
+  // ===== 梨泰院/漢南洞 (102-126) =====
+  {id:102,name:'Vatos Urban Tacos (바토스)',kr:'바토스 어반 타코스',area:'梨泰院漢南',cat:'noodles',emoji:'🌮',desc:'韓墨融合創意塔可 · 首爾最夯異國料理',must:'韓式烤牛肉塔可、辣炒豬肉塔可、玉米片拼盤',price:'₩16,000~',sub:'梨泰院站',exit:'2號出口步行3分鐘',map:'바토스 어반 타코스 이태원'},
+  {id:103,name:'에스콘디도 한남 (Escondido)',kr:'에스콘디도',area:'梨泰院漢南',cat:'noodles',emoji:'🌮',desc:'🍳 黑白大廚出演！漢南洞墨西哥融合料理',must:'松露薯片佐莎莎醬、牛五花塔可、巴哈魚塔可',price:'₩25,000~',sub:'韓江鎮站',exit:'步行5分鐘',map:'에스콘디도 한남'},
+  {id:104,name:'이태원 잭잭 (Jack Jack)',kr:'잭잭 이태원',area:'梨泰院漢南',cat:'other',emoji:'🍶',desc:'🍳 黑白大廚出演！創意퓨전 이자카야',must:'醬蟹義大利麵、規카쓰、제육보쌈',price:'₩28,000~',sub:'梨泰院站',exit:'3號出口步行3分鐘',map:'잭잭 이태원'},
+  {id:105,name:'에다마메 남영 (Edamame)',kr:'에다마메 남영',area:'梨泰院漢南',cat:'other',emoji:'🍶',desc:'🍳 黑白大廚出演！精緻居酒屋 · 枝豆名店',must:'豬肉枝豆炒飯、冷烏冬、日式炸雞',price:'₩22,000~',sub:'南營站',exit:'1號出口步行3分鐘',map:'에다마메 남영'},
+  {id:106,name:'Maple Tree House (메이플 트리 하우스)',kr:'메이플 트리 하우스',area:'梨泰院漢南',cat:'beef',emoji:'🥩',desc:'漢南洞高級熟成韓牛 · 木屋氛圍烤肉',must:'韓牛熟成肋眼、1++ 安心牛排',price:'₩80,000~',sub:'韓江鎮站',exit:'步行5分鐘',map:'메이플 트리 하우스 한남'},
+  {id:107,name:'Table by Bong',kr:'테이블 바이 봉',area:'梨泰院漢南',cat:'other',emoji:'🍽️',desc:'漢南洞主廚特選季節性韓食套餐',must:'主廚 Tasting 套餐（含酒搭配）',price:'₩100,000~',sub:'韓江鎮站',exit:'步行7分鐘',map:'테이블 바이 봉 한남'},
+  {id:108,name:'MAFIA Dessert (마피아 디저트)',kr:'마피아 디저트',area:'梨泰院漢南',cat:'dessert',emoji:'🍰',desc:'梨泰院排隊名物！正統義式提拉米蘇',must:'正統提拉米蘇、提拉米蘇蛋糕（整片）',price:'₩8,000~',sub:'梨泰院站',exit:'3號出口步行5分鐘',map:'마피아 디저트 이태원'},
+  {id:109,name:'AUFGLET 한남점',kr:'아우프글렛 한남',area:'梨泰院漢南',cat:'cafe',emoji:'🥐',desc:'漢南洞爆紅可頌鬆餅 (크로플) 排隊店',must:'肉桂糖可頌鬆餅、奶油起司醬佐莓果',price:'₩7,500~',sub:'韓江鎮站',exit:'步行5分鐘',map:'아우프글렛 한남'},
+  {id:110,name:'Anthracite Coffee 한남',kr:'앤스러사이트 한남',area:'梨泰院漢南',cat:'cafe',emoji:'☕',desc:'工廠改建精品咖啡空間',must:'手沖單品咖啡、燕麥拿鐵',price:'₩7,000~',sub:'韓江鎮站',exit:'步行5分鐘',map:'앤스러사이트커피 한남'},
+  {id:111,name:'Casablanca Sandwicherie',kr:'카사블랑카 샌드위치리',area:'梨泰院漢南',cat:'noodles',emoji:'🥙',desc:'摩洛哥風格三明治 · 梨泰院人氣早午餐',must:'沙卡蘇卡（shakshuka）、羊排三明治',price:'₩14,000~',sub:'梨泰院站',exit:'3號出口步行3分鐘',map:'카사블랑카 샌드위치리 이태원'},
+  {id:112,name:'이태원 갈매기 (Galmaegi)',kr:'이태원 갈매기',area:'梨泰院漢南',cat:'pork',emoji:'🐷',desc:'梨泰院人氣豬橫隔膜燒烤居酒屋',must:'갈매기살（橫隔膜）、生啤酒組合',price:'₩20,000~',sub:'梨泰院站',exit:'1號出口步行3分鐘',map:'이태원 갈매기'},
+  {id:113,name:'Summer Lane 한남',kr:'서머레인 한남',area:'梨泰院漢南',cat:'cafe',emoji:'🍳',desc:'漢南洞全日制澳式早午餐 · 寬敞友善空間',must:'培根鬆餅班尼迪克蛋、壓碎酪梨吐司',price:'₩18,000~',sub:'韓江鎮站',exit:'步行5分鐘',map:'서머레인 한남'},
+  {id:114,name:'The Booth Brewing (더부스)',kr:'더부스 이태원',area:'梨泰院漢南',cat:'other',emoji:'🍺',desc:'韓國精釀啤酒先驅 · 梨泰院本店',must:'自家精釀IPA、西打拼盤、漢堡',price:'₩15,000~',sub:'梨泰院站',exit:'1號出口步行5分鐘',map:'더부스브루잉 이태원'},
+  {id:115,name:'Neon Table (네온 테이블)',kr:'네온 테이블',area:'梨泰院漢南',cat:'other',emoji:'🌃',desc:'漢南洞夜光霓虹風格創意亞洲料理',must:'招牌蝦炒飯、擔擔麵',price:'₩25,000~',sub:'韓江鎮站',exit:'步行8分鐘',map:'네온테이블 한남'},
+  {id:116,name:'한강로 메기매운탕',kr:'한강로 메기매운탕',area:'梨泰院漢南',cat:'soup',emoji:'🐟',desc:'用山站附近鯰魚辣湯百年老字號',must:'鯰魚辣湯、泥鰍湯、淡水鰻魚',price:'₩20,000~',sub:'三角地站',exit:'1號出口步行5分鐘',map:'한강로 메기매운탕 삼각지'},
+  {id:117,name:'경리단길 파스타 하우스',kr:'경리단 파스타하우스',area:'梨泰院漢南',cat:'noodles',emoji:'🍝',desc:'경리단길 골목 숨은 수제파스타 명소',must:'트러플 크림파스타、오일파스타',price:'₩18,000~',sub:'綠莎坪站',exit:'2號出口步行5分鐘',map:'경리단길 파스타 이태원'},
+  {id:118,name:'Plant Cafe & Kitchen (플랜트)',kr:'플랜트 카페앤키친',area:'梨泰院漢南',cat:'other',emoji:'🥗',desc:'梨泰院排名第一的純素餐廳',must:'純素漢堡、豆腐牛排、純素起司披薩',price:'₩18,000~',sub:'梨泰院站',exit:'2號出口步行5分鐘',map:'플랜트카페앤키친 이태원'},
+  {id:119,name:'Lemon Tree Kitchen (레몬트리)',kr:'레몬트리 키친',area:'梨泰院漢南',cat:'noodles',emoji:'🌿',desc:'梨泰院正宗泰式料理 · 清爽風味',must:'泰式炒河粉、綠咖哩、酸辣湯',price:'₩15,000~',sub:'梨泰院站',exit:'2號出口步行4分鐘',map:'레몬트리키친 이태원'},
+  {id:120,name:'漢南洞 한남 생선구이골목',kr:'한남동 생선구이',area:'梨泰院漢南',cat:'soup',emoji:'🐟',desc:'漢南洞烤魚定食街 · 炭火現烤',must:'炭烤比目魚定食、烤鯖魚定食',price:'₩14,000~',sub:'韓江鎮站',exit:'步行5分鐘',map:'한남동 생선구이 골목'},
+  {id:121,name:'이태원 소셜 클럽 (Social Club)',kr:'이태원 소셜클럽',area:'梨泰院漢南',cat:'other',emoji:'🍸',desc:'梨泰院精品雞尾酒吧 · 現代韓式下酒菜',must:'工藝雞尾酒、黑松露下酒菜',price:'₩22,000~',sub:'梨泰院站',exit:'1號出口步行2分鐘',map:'이태원 소셜클럽'},
+  {id:122,name:'Wolfhound Irish Pub (울프하운드)',kr:'울프하운드',area:'梨泰院漢南',cat:'other',emoji:'🍺',desc:'首爾最老牌愛爾蘭酒吧 · 梨泰院地標',must:'吉尼斯生啤、愛爾蘭燉肉',price:'₩12,000~',sub:'梨泰院站',exit:'1號出口步行2分鐘',map:'울프하운드 이태원'},
+  {id:123,name:'漢南洞 청파 돈까스 골목',kr:'청파 왕돈까스',area:'梨泰院漢南',cat:'noodles',emoji:'🍱',desc:'南營/靑坡洞西式炸豬排老街',must:'手製大王炸豬排、洋蔥湯套餐',price:'₩13,000~',sub:'南營站',exit:'步行5分鐘',map:'청파동 왕돈까스'},
+  {id:124,name:'한남 이층집 (Hannam 2nd Floor)',kr:'한남이층집',area:'梨泰院漢南',cat:'pork',emoji:'🐷',desc:'漢南洞隱藏二樓烤肉居酒屋',must:'特選五花肉、炒飯收尾',price:'₩25,000~',sub:'韓江鎮站',exit:'步行7分鐘',map:'한남이층집'},
+  {id:125,name:'녹사평 수제버거 (Noksapyeong Burger)',kr:'녹사평 수제버거',area:'梨泰院漢南',cat:'noodles',emoji:'🍔',desc:'綠莎坪手工漢堡 · 在地人超愛的小店',must:'트러플버거、비프패티 더블스택',price:'₩16,000~',sub:'綠莎坪站',exit:'2號出口步行3分鐘',map:'녹사평 수제버거'},
+  {id:126,name:'해방촌 신흥시장 야식 골목',kr:'해방촌 신흥시장',area:'梨泰院漢南',cat:'noodles',emoji:'🏮',desc:'解放村신흥市場宵夜攤集散地',must:'닭발볶음、오뎅탕、야채전',price:'₩8,000~',sub:'綠莎坪站',exit:'2號出口步行5分鐘',map:'해방촌 신흥시장'},
+  // ===== 益善洞/仁寺洞/三清洞 (127-151) =====
+  {id:127,name:'창화당 (Changhwadang)',kr:'창화당',area:'益善洞仁寺洞',cat:'noodles',emoji:'🥟',desc:'익선동 1등 煎餃名店 · 4種口味必吃',must:'綜合煎餃4種（豬肉/泡菜/炭烤/鮮蝦）',price:'₩12,000~',sub:'安國站',exit:'4號出口步行5分鐘',map:'창화당 익선동'},
+  {id:128,name:'밀토스트하우스 (Mil Toast House)',kr:'밀토스트하우스',area:'益善洞仁寺洞',cat:'cafe',emoji:'🍞',desc:'韓屋改建網美咖啡廳 · 蒸氣吐司排隊店',must:'手撕蒸氣吐司（栗子/原味）、拿鐵',price:'₩9,500~',sub:'安國站',exit:'4號出口步行5分鐘',map:'밀토스트하우스 익선동'},
+  {id:129,name:'소하 소금빵 (Soha Salt Bread)',kr:'소하 소금빵',area:'益善洞仁寺洞',cat:'cafe',emoji:'🥖',desc:'익선동 爆紅鹽可頌 · 每日現烤',must:'奶油鹽可頌、紅豆鹽可頌',price:'₩3,000~',sub:'安國站',exit:'4號出口步行5分鐘',map:'소하소금빵 익선동'},
+  {id:130,name:'익선동 목장 (Ikseon Meat Ranch)',kr:'익선동목장',area:'益善洞仁寺洞',cat:'pork',emoji:'🐷',desc:'익선동 高級韓屋烤肉 · 桌邊代烤',must:'YBD松板豬、桌邊烤五花肉、炸蛋收尾',price:'₩25,000~',sub:'安國站',exit:'4號出口步行5分鐘',map:'익선동목장'},
+  {id:131,name:'토속촌 삼계탕 (Tosokchon)',kr:'토속촌',area:'益善洞仁寺洞',cat:'soup',emoji:'🍲',desc:'⭐ 米其林推薦！景福宮旁60年蔘雞湯元祖',must:'特選蔘雞湯（3種韓藥材）、公主蔘雞湯',price:'₩22,000~',sub:'景福宮站',exit:'2號出口步行5分鐘',map:'토속촌 삼계탕 경복궁'},
+  {id:132,name:'삼청동 수제비 (Samcheong Sujebi)',kr:'삼청동수제비',area:'益善洞仁寺洞',cat:'soup',emoji:'🍲',desc:'⭐ 米其林必比登！三清洞手工麵疙瘩',must:'海鮮麵疙瘩、綠豆煎餅',price:'₩10,000~',sub:'安國站',exit:'1號出口步行10分鐘',map:'삼청동 수제비'},
+  {id:133,name:'산촌 (Sanchon)',kr:'산촌',area:'益善洞仁寺洞',cat:'soup',emoji:'🌿',desc:'⭐ 米其林推薦！인사동 寺廟料理套餐',must:'山寺套餐（13道季節性寺廟料理）',price:'₩65,000~',sub:'安國站',exit:'6號出口步行5分鐘',map:'산촌 인사동'},
+  {id:134,name:'북촌 손만두 (Bukchon Mandu)',kr:'북촌손만두',area:'益善洞仁寺洞',cat:'noodles',emoji:'🥟',desc:'⭐ 米其林必比登！北村手工餃子',must:'大蒸餃、水餃湯、空心菜炒菜',price:'₩10,000~',sub:'安國站',exit:'2號出口步行5分鐘',map:'북촌손만두'},
+  {id:135,name:'궁개성만두 (Gung Gaesung Mandu)',kr:'궁개성만두',area:'益善洞仁寺洞',cat:'noodles',emoji:'🥟',desc:'⭐ 米其林必比登！인사동 開城式傳統餃子',must:'開城餃子湯、純肉手工餃子',price:'₩12,000~',sub:'安國站',exit:'6號出口步行5分鐘',map:'궁개성만두 인사동'},
+  {id:136,name:'온지음 (Onjium)',kr:'온지음',area:'益善洞仁寺洞',cat:'other',emoji:'🍽️',desc:'⭐ 米其林1星！北村傳統韓食精緻料理',must:'宮廷韓食 Tasting 套餐（需預約）',price:'₩120,000~',sub:'安國站',exit:'3號出口步行7分鐘',map:'온지음 북촌'},
+  {id:137,name:'대와가 간장게장 (Daewaga)',kr:'대와가 간장게장',area:'益善洞仁寺洞',cat:'seafood',emoji:'🦀',desc:'⭐ 米其林必比登！北村頂級醬油蟹',must:'醬油蟹套餐、蟹膏拌飯',price:'₩45,000~',sub:'安國站',exit:'2號出口步行5分鐘',map:'대와가 간장게장 북촌'},
+  {id:138,name:'봉피양 광화문점 (Bongpiyang)',kr:'봉피양',area:'益善洞仁寺洞',cat:'noodles',emoji:'🍜',desc:'⭐ 米其林必比登！平壤冷麵名店',must:'平壤水冷麵、辣拌冷麵、白切豬肉',price:'₩18,000~',sub:'光化門站',exit:'3號出口步行5分鐘',map:'봉피양 광화문'},
+  {id:139,name:'통인시장 기름 떡볶이',kr:'통인시장 기름떡볶이',area:'益善洞仁寺洞',cat:'noodles',emoji:'🍡',desc:'西村통인市場 · 古早味油炒年糕（60年歷史）',must:'油炒年糕、동그랑땡、紅豆糕',price:'₩5,000~',sub:'景福宮站',exit:'3號出口步行5分鐘',map:'통인시장 기름떡볶이'},
+  {id:140,name:'사직동 그 집 (Sajikdong Geujip)',kr:'사직동 그집',area:'益善洞仁寺洞',cat:'soup',emoji:'🍲',desc:'⭐ 米其林必比登！景福宮旁傳統醬湯名店',must:'청국장찌개定食、된장찌개',price:'₩13,000~',sub:'景福宮站',exit:'1號出口步行7分鐘',map:'사직동 그집'},
+  {id:141,name:'西村 영진 통닭 (Yeongjin Tongdak)',kr:'영진통닭',area:'益善洞仁寺洞',cat:'chicken',emoji:'🍗',desc:'西村50年老字號炸全雞 · 真正懷舊滋味',must:'炸全雞、半隻炸雞＋啤酒組合',price:'₩14,000~',sub:'景福宮站',exit:'步行7分鐘',map:'영진통닭 서촌'},
+  {id:142,name:'하동관 곰탕 (Hadongkwan)',kr:'하동관',area:'益善洞仁寺洞',cat:'soup',emoji:'🍲',desc:'⭐ 米其林必比登！1939年創業牛骨湯元祖',must:'元祖牛骨湯、蘿蔔김치',price:'₩13,000~',sub:'明洞站',exit:'10號出口步行3分鐘',map:'하동관 명동'},
+  {id:143,name:'풍미 (Pungmi) 인사동',kr:'풍미 인사동',area:'益善洞仁寺洞',cat:'cafe',emoji:'🍵',desc:'인사동 傳統茶屋 · 韓菓下午茶',must:'傳統五味子茶、花草茶套餐、韓式點心',price:'₩12,000~',sub:'安國站',exit:'6號出口步行5分鐘',map:'풍미 인사동'},
+  {id:144,name:'익선동 테라로사 (Terarosa)',kr:'테라로사 익선동',area:'益善洞仁寺洞',cat:'cafe',emoji:'☕',desc:'韓國精品咖啡代表品牌 · 익선동한옥점',must:'單品手沖、冰拿鐵',price:'₩7,000~',sub:'安國站',exit:'4號出口步行5分鐘',map:'테라로사 익선동'},
+  {id:145,name:'삼청동 카페 마리안느',kr:'카페마리안느 삼청동',area:'益善洞仁寺洞',cat:'cafe',emoji:'🍋',desc:'三清洞山坡咖啡廳 · 手工塔派名所',must:'檸檬塔、草莓塔、愛爾蘭咖啡',price:'₩8,500~',sub:'安國站',exit:'1號出口步行12分鐘',map:'카페마리안느 삼청동'},
+  {id:146,name:'겸재 빙수 (Gyeomje Bingsu)',kr:'겸재빙수 삼청동',area:'益善洞仁寺洞',cat:'dessert',emoji:'🍧',desc:'三清洞傳統팥빙수名店',must:'紅豆刨冰、黑芝麻刨冰',price:'₩14,000~',sub:'安國站',exit:'1號出口步行10分鐘',map:'겸재빙수 삼청동'},
+  {id:147,name:'도슭 수제비 (Dosugg Sujebi)',kr:'도슭수제비',area:'益善洞仁寺洞',cat:'soup',emoji:'🍲',desc:'⭐ 米其林必比登！清溪川旁手工麵疙瘩',must:'海鮮手工麵疙瘩、泡菜煎餅',price:'₩11,000~',sub:'乙支路3街站',exit:'步行7分鐘',map:'도슭수제비 을지로'},
+  {id:148,name:'세종 기사식당 광화문',kr:'세종기사식당',area:'益善洞仁寺洞',cat:'soup',emoji:'🍱',desc:'光化門計程車司機食堂 · 在地老饕必吃白飯',must:'大醬湯白飯套餐、烤青花魚定食',price:'₩8,000~',sub:'光化門站',exit:'5號出口步行5分鐘',map:'세종기사식당 광화문'},
+  {id:149,name:'안국 이상 (Angang Isang)',kr:'이상 안국',area:'益善洞仁寺洞',cat:'cafe',emoji:'☕',desc:'안국역 鄰近文青複合式書咖啡',must:'書房特調拿鐵、花生醬磅蛋糕',price:'₩7,500~',sub:'安國站',exit:'1號出口步行5分鐘',map:'이상 카페 안국'},
+  {id:150,name:'서촌 효자 베이커리',kr:'효자베이커리 서촌',area:'益善洞仁寺洞',cat:'cafe',emoji:'🥖',desc:'西村巷弄每日現烤鄉村麵包小店',must:'天然酵母鄉村麵包、奶油吐司',price:'₩4,500~',sub:'景福宮站',exit:'3號出口步行8分鐘',map:'효자베이커리 서촌'},
+  {id:151,name:'익선동 더 살롱 (The Salon)',kr:'더 살롱 익선동',area:'益善洞仁寺洞',cat:'other',emoji:'🍷',desc:'익선동한옥 傳統酒＆茶Pairing 空間',must:'韓國傳統米酒配對、手工點心',price:'₩25,000~',sub:'安國站',exit:'4號出口步行5分鐘',map:'더살롱 익선동'},
+  // ===== 廣藏市場/東大門 (152-176) =====
+  {id:152,name:'광장시장 녹두빈대떡 원조',kr:'광장시장 녹두빈대떡',area:'廣藏東大門',cat:'noodles',emoji:'🥞',desc:'廣藏市場元祖綠豆煎餅 · 配馬格利酒',must:'綠豆煎餅、米腸、生馬格利酒',price:'₩10,000~',sub:'鐘路5街站',exit:'8號出口步行2分鐘',map:'광장시장 녹두빈대떡'},
+  {id:153,name:'광장시장 마약 김밥',kr:'광장시장 마약김밥',area:'廣藏東大門',cat:'noodles',emoji:'🍱',desc:'廣藏市場麻藥紫菜飯捲元祖 · 超上癮',must:'麻藥飯捲4條、芥末醬油沾醬',price:'₩3,000~',sub:'鐘路5街站',exit:'8號出口步行2分鐘',map:'광장시장 마약김밥'},
+  {id:154,name:'광장시장 육회 (생고기)',kr:'광장시장 육회',area:'廣藏東大門',cat:'beef',emoji:'🥩',desc:'廣藏市場生牛肉拌飯元祖 · 超新鮮',must:'生牛肉拌飯、生牛肉刺身',price:'₩15,000~',sub:'鐘路5街站',exit:'8號出口步行3分鐘',map:'광장시장 육회'},
+  {id:155,name:'진옥화 닭한마리 (陳玉華)',kr:'진옥화닭한마리',area:'廣藏東大門',cat:'soup',emoji:'🍗',desc:'東大門元祖一隻雞 · 開到凌晨1點',must:'大蒜一隻雞、手工刀切麵、蒸蛋',price:'₩20,000~',sub:'東大門站',exit:'7號出口步行5分鐘',map:'진옥화닭한마리 동대문'},
+  {id:156,name:'동대문 엽기 떡볶이 본점',kr:'엽기떡볶이 동대문',area:'廣藏東大門',cat:'noodles',emoji:'🌶️',desc:'瘋狂年糕創辦本店 · 爆辣愛心年糕',must:'엽기떡볶이（辣）、起司口味、순대추가',price:'₩9,000~',sub:'東大門歷史文化公園站',exit:'14號出口步行3分鐘',map:'엽기떡볶이 동대문'},
+  {id:157,name:'신당동 마약 떡볶이 골목',kr:'신당동 마약떡볶이',area:'廣藏東大門',cat:'noodles',emoji:'🌶️',desc:'新堂洞 元祖 麻藥辣炒年糕街 · 50年以上',must:'傳統麻藥떡볶이、튀김、어묵',price:'₩5,000~',sub:'新堂站',exit:'8號出口步行3分鐘',map:'신당동 마약떡볶이 골목'},
+  {id:158,name:'을지로 노가리 골목',kr:'을지로 노가리골목',area:'廣藏東大門',cat:'other',emoji:'🍺',desc:'乙支路烤小鯡魚＋生啤酒 聖地 · 30年歷史',must:'烤노가리一條、骨螺拌菜、生啤酒',price:'₩5,000~',sub:'乙支路3街站',exit:'步行2分鐘',map:'을지로 노가리 골목'},
+  {id:159,name:'함흥면옥 동대문점 (咸興冷麵)',kr:'함흥면옥 동대문',area:'廣藏東大門',cat:'noodles',emoji:'🍜',desc:'東大門元祖咸興冷麵 · 刀背刮麵Q彈爽口',must:'辣拌冷麵、水冷麵、烤牛肉追加',price:'₩12,000~',sub:'東大門站',exit:'8號出口步行5分鐘',map:'함흥면옥 동대문'},
+  {id:160,name:'廣藏市場 순대 타운',kr:'광장시장 순대타운',area:'廣藏東大門',cat:'soup',emoji:'🍲',desc:'廣藏市場米腸街 · 傳統韓式米腸湯',must:'순대국밥、머릿고기、오뎅탕',price:'₩9,000~',sub:'鐘路5街站',exit:'8號出口步行3分鐘',map:'광장시장 순대'},
+  {id:161,name:'을지로 풍미 중화요리',kr:'을지로 풍미',area:'廣藏東大門',cat:'noodles',emoji:'🥡',desc:'乙支路50年老字號中式料理',must:'炸醬麵、炒碼麵、糖醋肉',price:'₩12,000~',sub:'乙支路入口站',exit:'3號出口步行5分鐘',map:'을지로 풍미'},
+  {id:162,name:'흥성각 (Heungseonggak)',kr:'흥성각',area:'廣藏東大門',cat:'noodles',emoji:'🥡',desc:'乙支路 港式中華料理老店',must:'炒飯、北京烤鴨、蝦仁炒麵',price:'₩25,000~',sub:'乙支路3街站',exit:'2號出口步行5分鐘',map:'흥성각 을지로'},
+  {id:163,name:'을지 양조장 (Eulji Brewing)',kr:'을지 양조장',area:'廣藏東大門',cat:'other',emoji:'🍺',desc:'乙支路複合式精釀啤酒廠',must:'自家精釀啤酒、炸雞配對',price:'₩12,000~',sub:'乙支路3街站',exit:'2號出口步行3分鐘',map:'을지양조장'},
+  {id:164,name:'동대문 부대찌개 (신당동)',kr:'신당동 부대찌개',area:'廣藏東大門',cat:'soup',emoji:'🍲',desc:'新堂洞部隊鍋元祖街',must:'部隊鍋、拉麵追加、起司追加',price:'₩13,000~',sub:'新堂站',exit:'4號出口步行5分鐘',map:'신당동 부대찌개'},
+  {id:165,name:'황소 해장국 (Hwangso)',kr:'황소해장국 동대문',area:'廣藏東大門',cat:'soup',emoji:'🍲',desc:'東大門24小時解酒湯 · 豬頭肉必吃',must:'해장국、頭肉水肉',price:'₩10,000~',sub:'東大門歷史文化公園站',exit:'12號出口步行3分鐘',map:'황소해장국 동대문'},
+  {id:166,name:'광장시장 부흥 손만두',kr:'광장시장 부흥손만두',area:'廣藏東大門',cat:'noodles',emoji:'🥟',desc:'廣藏市場手工餃子老店',must:'大肉餃子、泡菜餃子、蒸餃',price:'₩8,000~',sub:'鐘路5街站',exit:'8號出口步行2分鐘',map:'광장시장 부흥손만두'},
+  {id:167,name:'을지로 초마 (Choma)',kr:'초마 을지로',area:'廣藏東大門',cat:'noodles',emoji:'🌶️',desc:'乙支路四川式麻辣火鍋 · 超辣爽快',must:'麻辣火鍋、麻辣燙',price:'₩25,000~',sub:'乙支路入口站',exit:'4號出口步行3分鐘',map:'초마 을지로'},
+  {id:168,name:'청계천 올갱이 해장국',kr:'청계천 올갱이해장국',area:'廣藏東大門',cat:'soup',emoji:'🐌',desc:'清溪川旁田螺解酒湯老店',must:'田螺解酒湯、手工麵疙瘩',price:'₩10,000~',sub:'乙支路3街站',exit:'步行5分鐘',map:'청계천 올갱이해장국'},
+  {id:169,name:'동묘 빈티지 옆 떡볶이',kr:'동묘 엽기떡볶이',area:'廣藏東大門',cat:'noodles',emoji:'🌶️',desc:'東廟跳蚤市場旁名物떡볶이',must:'辣炒年糕、綜合炸物、魚板串',price:'₩6,000~',sub:'東廟앞站',exit:'1號出口步行3分鐘',map:'동묘 떡볶이'},
+  {id:170,name:'광장시장 잔치국수',kr:'광장시장 잔치국수',area:'廣藏東大門',cat:'noodles',emoji:'🍜',desc:'廣藏市場宴會麵 · 辣拌麵超好吃',must:'宴會細麵、辣拌麵、紅豆刀切麵',price:'₩6,000~',sub:'鐘路5街站',exit:'8號出口步行2分鐘',map:'광장시장 잔치국수'},
+  {id:171,name:'DDP 동대문 야시장',kr:'동대문 DDP 야시장',area:'廣藏東大門',cat:'noodles',emoji:'🌃',desc:'DDP設計廣場夜市 · 攤車美食',must:'韓國街頭小吃、烤魷魚、韓式煎餅',price:'₩3,000~',sub:'東大門歷史文化公園站',exit:'1號出口',map:'DDP 야시장 동대문'},
+  {id:172,name:'퀸즈 파크 카페 (Queens Park)',kr:'퀸즈파크카페',area:'廣藏東大門',cat:'cafe',emoji:'☕',desc:'清溪川景觀複合式咖啡廳',must:'手沖咖啡、手工分層蛋糕',price:'₩8,000~',sub:'乙支路入口站',exit:'3號出口步行5分鐘',map:'퀸즈파크 카페 을지로'},
+  {id:173,name:'광장시장 생선 비빔밥',kr:'광장시장 생선전집',area:'廣藏東大門',cat:'seafood',emoji:'🐟',desc:'廣藏市場鮮魚煎餅＆刺身',must:'鮮魚煎餅、活章魚刺身',price:'₩20,000~',sub:'鐘路5街站',exit:'8號出口步行3分鐘',map:'광장시장 생선전'},
+  {id:174,name:'동대문 훠궈 타운',kr:'동대문 훠궈 타운',area:'廣藏東大門',cat:'soup',emoji:'🫕',desc:'東大門中式麻辣火鍋町',must:'麻辣鍋底火鍋、羊肉串追加',price:'₩20,000~',sub:'東大門歷史文化公園站',exit:'周邊',map:'동대문 훠궈'},
+  {id:175,name:'을지로 야끼니꾸 골목',kr:'을지로 야끼니꾸',area:'廣藏東大門',cat:'pork',emoji:'🐷',desc:'乙支路復古日式燒肉街',must:'特選五花肉、牛舌燒烤、日式味噌湯',price:'₩22,000~',sub:'乙支路3街站',exit:'步行3分鐘',map:'을지로 야끼니꾸 골목'},
+  {id:176,name:'동대문 24시 감자탕',kr:'동대문 감자탕',area:'廣藏東大門',cat:'soup',emoji:'🍲',desc:'東大門24小時豬骨馬鈴薯鍋',must:'豬骨馬鈴薯鍋、疙瘩收尾',price:'₩13,000~',sub:'東大門站',exit:'9號出口步行5分鐘',map:'동대문 감자탕 24시'},
+  // ===== 米其林精選 (177-206) =====
+  {id:177,name:'Mingles (밍글스)',kr:'밍글스',area:'米其林精選',cat:'other',emoji:'⭐⭐⭐',desc:'⭐⭐⭐ 米其林3星！首爾唯一三星 · 主廚 Kang Mingoo 현대한식',must:'11道 Signature Tasting Menu（含발효장醬料）',price:'₩250,000~',sub:'壓鷗亭로데오站',exit:'步行8分鐘（需提前預約）',map:'밍글스 청담'},
+  {id:178,name:'La Yeon (라연)',kr:'라연',area:'米其林精選',cat:'other',emoji:'⭐⭐',desc:'⭐⭐ 米其林2星！新羅飯店頂樓 · 最高級한정식',must:'季節韓食宴席套餐（含南山景觀）',price:'₩200,000~',sub:'東大入口站',exit:'1號出口步行3分鐘',map:'라연 신라호텔'},
+  {id:179,name:'Jungsik (정식)',kr:'정식',area:'米其林精選',cat:'other',emoji:'⭐⭐',desc:'⭐⭐ 米其林2星！現代韓食先驅 · 임정식 主廚',must:'비빔밥 Course、10道 現代韓食套餐',price:'₩200,000~',sub:'壓鷗亭로데오站',exit:'步行8分鐘',map:'정식당 서울'},
+  {id:180,name:'Gaon (가온)',kr:'가온',area:'米其林精選',cat:'other',emoji:'⭐⭐',desc:'⭐⭐ 米其林2星！傳統韓食最高殿堂',must:'가온 Lunch/Dinner 宴席套餐',price:'₩200,000~',sub:'江南站',exit:'步行5分鐘',map:'가온 레스토랑 강남'},
+  {id:181,name:'Mosu Seoul (모수 서울)',kr:'모수 서울',area:'米其林精選',cat:'other',emoji:'⭐⭐',desc:'⭐⭐ 米其林2星！Edward Lee 主廚 · 韓法融合',must:'主廚特選 Tasting Course（季節性）',price:'₩200,000~',sub:'梨泰院站',exit:'1號出口步行5分鐘',map:'모수 서울 이태원'},
+  {id:182,name:'Mitou (미토우)',kr:'미토우',area:'米其林精選',cat:'other',emoji:'⭐⭐',desc:'⭐⭐ 米其林2星 + Green Star！零廢棄廚房',must:'農場直送食材 Tasting 套餐',price:'₩180,000~',sub:'龍山站',exit:'步行5分鐘',map:'미토우 용산'},
+  {id:183,name:'Soil (소일)',kr:'소일',area:'米其林精選',cat:'other',emoji:'⭐⭐',desc:'⭐⭐ 米其林2星！漢南洞土的現代韓食',must:'以土為靈感的 Tasting 套餐',price:'₩180,000~',sub:'韓江鎮站',exit:'步行7分鐘',map:'소일 한남'},
+  {id:184,name:'Onjium (온지음)',kr:'온지음',area:'米其林精選',cat:'other',emoji:'⭐',desc:'⭐ 米其林1星！北村宮廷韓食研究機構 · 料理殿堂',must:'宮廷韓食 Tasting 套餐（需2週前預約）',price:'₩120,000~',sub:'安國站',exit:'3號出口步行7分鐘',map:'온지음 북촌'},
+  {id:185,name:'Bicena (비채나)',kr:'비채나',area:'米其林精選',cat:'other',emoji:'⭐',desc:'⭐ 米其林1星！江南傳統韓食 Fine Dining',must:'鐵甲魚烤魚、傳統장（醬）韓食套餐',price:'₩150,000~',sub:'江南站',exit:'步行8分鐘',map:'비채나 강남'},
+  {id:186,name:'Soigné (수아녜)',kr:'수아녜',area:'米其林精選',cat:'other',emoji:'⭐',desc:'⭐ 米其林1星！麻浦法式現代韓食融合',must:'Lunch/Dinner Tasting 套餐',price:'₩180,000~',sub:'合井站',exit:'4號出口步行7分鐘',map:'수아녜 마포'},
+  {id:187,name:'Poom Seoul (품 서울)',kr:'품 서울',area:'米其林精選',cat:'other',emoji:'⭐',desc:'⭐ 米其林1星！北村韓食料理 · 現代詮釋',must:'傳統韓食 Tasting 套餐',price:'₩120,000~',sub:'安國站',exit:'1號出口步行8分鐘',map:'품서울 북촌'},
+  {id:188,name:'Pierre Gagnaire Seoul',kr:'피에르 가니에르 서울',area:'米其林精選',cat:'other',emoji:'⭐',desc:'⭐ 米其林1星！法國3星主廚在首爾的舞台',must:'法式 Dégustation 套餐（樂天飯店）',price:'₩250,000~',sub:'乙支路入口站',exit:'1號出口步行3分鐘',map:'피에르 가니에르 서울'},
+  {id:189,name:'Yun (연)',kr:'연 레스토랑',area:'米其林精選',cat:'other',emoji:'⭐',desc:'⭐ 米其林1星！光化門現代韓食 · 以年為題',must:'24節氣食材 Tasting 套餐',price:'₩120,000~',sub:'光化門站',exit:'4號出口步行5分鐘',map:'연 레스토랑 광화문'},
+  {id:190,name:'Siru (시루)',kr:'시루',area:'米其林精選',cat:'other',emoji:'⭐',desc:'⭐ 米其林1星！江南傳統發酵韓食',must:'傳統發酵醬食材 Tasting 套餐',price:'₩100,000~',sub:'江南站',exit:'步行5分鐘',map:'시루 레스토랑 강남'},
+  {id:191,name:'스시 조 (Sushi Jo)',kr:'스시조',area:'米其林精選',cat:'seafood',emoji:'🍣',desc:'⭐ 米其林推薦！清潭 Omakase 壽司',must:'午餐/晚餐 Omakase 套餐（含季節食材）',price:'₩200,000~',sub:'壓鷗亭로데오站',exit:'步行5分鐘',map:'스시조 청담'},
+  {id:192,name:'게방식당 (Gebang Sikdang)',kr:'게방식당',area:'米其林精選',cat:'seafood',emoji:'🦀',desc:'⭐ 米其林必比登！江南區廳 醬油蟹頂級名店',must:'醬油蟹套餐、蟹膏石鍋拌飯',price:'₩35,000~',sub:'江南區廳站',exit:'2號出口步行5分鐘',map:'게방식당 강남구청'},
+  {id:193,name:'임병주 산동 칼국수',kr:'임병주산동칼국수',area:'米其林精選',cat:'noodles',emoji:'🍜',desc:'⭐ 米其林必比登！良才 山東刀削麵元祖',must:'山東刀削麵、水餃湯',price:'₩10,000~',sub:'良才站',exit:'3號出口步行5分鐘',map:'임병주산동칼국수 양재'},
+  {id:194,name:'오일삼 513 (O-il-sam)',kr:'오일삼',area:'米其林精選',cat:'soup',emoji:'🌿',desc:'⭐ 米其林必比登！三角地 限量50碗紫蘇海帶湯',must:'紫蘇海鮮湯、海鮮煎餅（一天限量）',price:'₩12,000~',sub:'三角地站',exit:'10號出口步行5分鐘',map:'오일삼 삼각지'},
+  {id:195,name:'진진 (Jinjin)',kr:'진진',area:'米其林精選',cat:'noodles',emoji:'🥡',desc:'⭐ 米其林必比登！麻浦 正宗中國料理',must:'麻婆豆腐、北京烤鴨（半隻）、紅燒肉',price:'₩35,000~',sub:'合井站',exit:'1號出口步行5分鐘',map:'진진 마포 합정'},
+  {id:196,name:'봉피양 (Bongpiyang) 2호점',kr:'봉피양 2호점',area:'米其林精選',cat:'noodles',emoji:'🍜',desc:'⭐ 米其林必比登！首爾最有名의 平壤冷麵',must:'平壤水冷麵、辣拌冷麵、白切肉',price:'₩18,000~',sub:'光化門站',exit:'步行5分鐘',map:'봉피양 을지로'},
+  {id:197,name:'Fuje (퓨제)',kr:'퓨제',area:'米其林精選',cat:'other',emoji:'⭐',desc:'⭐ 米其林必比登 2026新入選！11道法式套餐',must:'주방장 추천 11道 Course（₩160,000）',price:'₩160,000~',sub:'彌阿四街站',exit:'步行5分鐘',map:'퓨제 레스토랑 미아'},
+  {id:198,name:'SONNET (소네트)',kr:'소네트',area:'米其林精選',cat:'other',emoji:'⭐',desc:'⭐ 米其林必比登 2026新入選！狎鷗亭 法式套餐',must:'法式套餐 Course（₩117,000）',price:'₩117,000~',sub:'壓鷗亭로데오站',exit:'步行5分鐘',map:'소네트 압구정'},
+  {id:199,name:'도슭 수제비 광화문점',kr:'도슭수제비 광화문',area:'米其林精選',cat:'soup',emoji:'🍲',desc:'⭐ 米其林必比登！手工麵疙瘩代名詞',must:'海鮮麵疙瘩、泡菜煎餅、감자수제비',price:'₩11,000~',sub:'光化門站',exit:'步行7分鐘',map:'도슭수제비 광화문'},
+  {id:200,name:'Eatanic Garden (이어태닉가든)',kr:'이어태닉가든',area:'米其林精選',cat:'other',emoji:'⭐',desc:'⭐ 米其林1星！朝鮮宮廷飯店36樓 · 孫鍾元主廚',must:'한식 Fine Dining 套餐（宮廷海景）',price:'₩200,000~',sub:'光化門站',exit:'步行3分鐘',map:'이어태닉가든 광화문'},
+  {id:201,name:'L\'Amant Secret',kr:'라망 시크레',area:'米其林精選',cat:'other',emoji:'⭐',desc:'⭐ 米其林1星！L\'Escape Hotel 26樓 · 孫鍾元監製',must:'프렌치 Fine Dining 套餐（夜景）',price:'₩200,000~',sub:'明洞站',exit:'6號出口步行3分鐘',map:'라망 시크레 명동'},
+  {id:202,name:'시청 풍미 (Siheong Pungmi)',kr:'시청풍미',area:'米其林精選',cat:'soup',emoji:'🐟',desc:'⭐ 米其林必比登！市廳 燉黃太魚乾名店',must:'黃太魚乾定食、굴비정식',price:'₩22,000~',sub:'市廳站',exit:'8號出口步行3分鐘',map:'시청풍미'},
+  {id:203,name:'대와가 醬蟹 북촌점',kr:'대와가 북촌',area:'米其林精選',cat:'seafood',emoji:'🦀',desc:'⭐ 米其林必比登！北村 頂級醬油蟹 Full Course',must:'醬油蟹Full Course、게살비빔밥',price:'₩45,000~',sub:'安國站',exit:'2號出口步行5分鐘',map:'대와가 간장게장 북촌'},
+  {id:204,name:'만족 오향 족발 시청본점',kr:'만족오향족발 시청',area:'米其林精選',cat:'trotters',emoji:'🦵',desc:'⭐ 米其林推薦！市廳五香豬腳本店',must:'五香熱豬腳、盤條冷麵、免費切面湯',price:'₩28,000~',sub:'市廳站',exit:'2號出口步行5分鐘',map:'만족오향족발 시청'},
+  {id:205,name:'스시 카리타 (Sushi Karita)',kr:'스시카리타',area:'米其林精選',cat:'seafood',emoji:'🍣',desc:'⭐ 米其林推薦！江南 午餐 Omakase 名店',must:'午餐 Omakase套餐（性價比最高）',price:'₩80,000~',sub:'狎鷗亭站',exit:'步行8分鐘',map:'스시카리타 압구정'},
+  {id:206,name:'우동 카덴 (Udon Karen)',kr:'우동카덴',area:'米其林精選',cat:'noodles',emoji:'🍜',desc:'⭐ 米其林必比登！麻浦 手打烏冬麵',must:'釜揚げ烏冬、冷烏冬、天婦羅套餐',price:'₩12,000~',sub:'麻浦站',exit:'步行5分鐘',map:'우동카덴 마포'},
+  // ===== 黑白大廚推薦 (207-231) =====
+  {id:207,name:'VIA TOLEDO PASTA BAR (비아 톨레도)',kr:'비아 톨레도 파스타바',area:'黑白大廚',cat:'noodles',emoji:'🏆',desc:'🏆 黑白大廚 시즌1 冠軍 (나폴리 맛피아 권성준) · 龍山手工義大利麵',must:'番茄里科塔방울토마토 Ravioli、超濃縮番茄直麵',price:'₩28,000~',sub:'孝昌公園앞站',exit:'1號出口步行3分鐘',map:'비아톨레도 파스타바 용산'},
+  {id:208,name:'CHOIX (최현석 셰프)',kr:'최현석 쇼아',area:'黑白大廚',cat:'other',emoji:'👨‍🍳',desc:'⭐ 黑白大廚 白湯匙 최현석 主廚 · 청담 프렌치 Fine Dining',must:'法式 Omakase Course、시그니처 디저트',price:'₩180,000~',sub:'清潭站',exit:'4號出口步行5分鐘',map:'쇼아 청담 최현석'},
+  {id:209,name:'달리아 다이닝 (Dahlia Dining)',kr:'달리아 다이닝',area:'黑白大廚',cat:'other',emoji:'🌸',desc:'🍳 黑白大廚 White Spoon 出演 · 清潭 現代韓食套餐',must:'季節性韓食 Tasting Course（清雅풍미）',price:'₩150,000~',sub:'壓鷗亭로데오站',exit:'步行8分鐘',map:'달리아 다이닝 청담'},
+  {id:210,name:'야키토리 묵 (Yakitori Muk)',kr:'야키토리묵',area:'黑白大廚',cat:'other',emoji:'🍢',desc:'🍳 黑白大廚 出演！弘大/麻浦 炭火串燒居酒屋',must:'各種야키토리串燒、雞腿肉炭烤',price:'₩30,000~',sub:'弘大入口站',exit:'8號出口步行7分鐘',map:'야키토리묵 홍대'},
+  {id:211,name:'심야식당 세이지 (Late Night Sage)',kr:'심야식당 세이지',area:'黑白大廚',cat:'other',emoji:'🌙',desc:'🍳 黑白大廚 出演！銀平區 深夜居酒屋 Omakase',must:'居酒屋 Omakase 套餐（全季節性）',price:'₩60,000~',sub:'龜山站',exit:'步行5分鐘',map:'심야식당 세이지 은평'},
+  {id:212,name:'파브리 키친 (Fabri Kitchen)',kr:'파브리 키친',area:'黑白大廚',cat:'noodles',emoji:'🍝',desc:'🍳 黑白大廚 出演！漢南 正統義大利料理',must:'手工義大利麵、義式套餐 Course',price:'₩55,000~',sub:'韓江鎮站',exit:'步行7分鐘',map:'파브리 키친 한남'},
+  {id:213,name:'에빗 (EVVIT)',kr:'에빗',area:'黑白大廚',cat:'noodles',emoji:'🍝',desc:'🍳 黑白大廚 出演！清潭 義大利 Fine Dining',must:'手工黑松露파스타、義大利套餐',price:'₩80,000~',sub:'清潭站',exit:'步行5分鐘',map:'에빗 청담'},
+  {id:214,name:'사브 서울 (SAIV Seoul)',kr:'사브서울',area:'黑白大廚',cat:'other',emoji:'🥂',desc:'🍳 黑白大廚 프렌치돌 出演 · 論峴洞 法式料理',must:'法式 Fine Dining Course、와인 Pairing',price:'₩120,000~',sub:'論峴站',exit:'4號出口步行5分鐘',map:'사브서울 논현'},
+  {id:215,name:'홍보각 (Hongbogak)',kr:'홍보각',area:'黑白大廚',cat:'noodles',emoji:'🥡',desc:'🍳 黑白大廚 出演！清潭 頂級중국正統料理',must:'北京烤鴨（整隻）、紅燒牛肉、包子',price:'₩50,000~',sub:'清潭站',exit:'步行5分鐘',map:'홍보각 청담'},
+  {id:216,name:'티엔미미 (TianMiMi)',kr:'티엔미미',area:'黑白大廚',cat:'noodles',emoji:'🥡',desc:'🍳 黑白大廚 出演！清潭 港式中式料理',must:'港式炒飯、蝦仁腸粉、蒸點心',price:'₩25,000~',sub:'清潭站',exit:'步行7分鐘',map:'티엔미미 청담'},
+  {id:217,name:'도량 (Doryang)',kr:'도량',area:'黑白大廚',cat:'noodles',emoji:'🥡',desc:'🍳 黑白大廚 철가방 出演 · 景福宮旁 中式炒菜',must:'中式麻婆豆腐、乾炒牛河、宮保雞丁',price:'₩35,000~',sub:'景福宮站',exit:'步行8分鐘',map:'도량 경복궁'},
+  {id:218,name:'나카지마 고에몽 (Nakajima Goemon)',kr:'나카지마고에몽',area:'黑白大廚',cat:'noodles',emoji:'🍜',desc:'🍳 黑白大廚 일식타짜 出演 · 文來 北九州拉麵',must:'豬骨醬油拉麵、九州風叉燒飯',price:'₩14,000~',sub:'文來站',exit:'2號出口步行5分鐘',map:'나카지마고에몽 문래'},
+  {id:219,name:'엘 몰리노 (El Molino)',kr:'엘 몰리노',area:'黑白大廚',cat:'noodles',emoji:'🌮',desc:'🍳 黑白大廚 코리안타코킹 出演 · 聖水 拉丁料理',must:'阿霸斯托爾塔可、酪梨醬沙拉',price:'₩22,000~',sub:'聖水站',exit:'3號出口步行5分鐘',map:'엘 몰리노 성수'},
+  {id:220,name:'라까예 (La Caille)',kr:'라까예',area:'黑白大廚',cat:'other',emoji:'🥩',desc:'🍳 黑白大廚 出演！충무로 法式 Bistro',must:'牛肉韃靼、法式焗烤雞、奶油肌肉包',price:'₩35,000~',sub:'忠武路站',exit:'3號出口步行5分鐘',map:'라까예 충무로'},
+  {id:221,name:'성수 아타리 (Atari)',kr:'성수 아타리',area:'黑白大廚',cat:'other',emoji:'🍢',desc:'🍳 黑白大廚 통닭맨 出演 · 聖水 炭火串燒 Omakase',must:'炭火串燒 Omakase套餐',price:'₩55,000~',sub:'聖水站',exit:'3號出口步行7分鐘',map:'성수 아타리'},
+  {id:222,name:'야키토리 혼바 용산 (Yakitori Honba)',kr:'야키토리혼바 용산',area:'黑白大廚',cat:'other',emoji:'🍢',desc:'🍳 黑白大廚 통닭맨 出演 · 龍山 炭火串燒',must:'白/タレ醬油 炭火串燒、도리皮',price:'₩40,000~',sub:'龍山站',exit:'步行5分鐘',map:'야키토리혼바 용산'},
+  {id:223,name:'야키토리 코치 영등포 (Kochi)',kr:'야키토리코치 영등포',area:'黑白大廚',cat:'other',emoji:'🍢',desc:'🍳 黑白大廚 통닭맨 出演 · 永登浦 炭火串燒',must:'탄불 야키토리、모모串、가와串',price:'₩30,000~',sub:'永登浦站',exit:'步行3分鐘',map:'야키토리코치 영등포'},
+  {id:224,name:'아오이토리 홍대 (Aoitori)',kr:'아오이토리 홍대',area:'黑白大廚',cat:'cafe',emoji:'🥐',desc:'🍳 黑白大廚 제빵요리사 出演 · 弘大精品麵包',must:'手工可頌、Pain au Chocolat、甜鹹파이',price:'₩5,000~',sub:'弘大入口站',exit:'9號出口步行3分鐘',map:'아오이토리 홍대'},
+  {id:225,name:'군몽 (Gunmong)',kr:'군몽',area:'黑白大廚',cat:'beef',emoji:'🥩',desc:'🍳 黑白大廚 고기깡패 出演 · 三角地 韓牛特選部位',must:'韓牛特選部位拼盤、生牛肉',price:'₩50,000~',sub:'三角地站',exit:'步行5分鐘',map:'군몽 삼각지'},
+  {id:226,name:'조광 201 (Jo Gwang 201)',kr:'조광201',area:'黑白大廚',cat:'pork',emoji:'🐷',desc:'🍳 黑白大廚 出演！松坡/文井 創意韓食',must:'大醬豬五花、手工嫩豆腐',price:'₩25,000~',sub:'文井站',exit:'5號出口步行5分鐘',map:'조광201 문정'},
+  {id:227,name:'마마리마켓 (Mama Ri Market)',kr:'마마리마켓',area:'黑白大廚',cat:'noodles',emoji:'🌶️',desc:'🍳 黑白大廚 出演！聖水 創作料理',must:'媽媽떡볶이、季節限定 Special 菜單',price:'₩20,000~',sub:'聖水站',exit:'3號出口步行5分鐘',map:'마마리마켓 성수'},
+  {id:228,name:'에스콘디도 (Escondido) 한남',kr:'에스콘디도 한남',area:'黑白大廚',cat:'noodles',emoji:'🌮',desc:'🍳 黑白大廚 出演！漢南 墨西哥퓨전料理',must:'松露薯片莎莎、牛五花塔可、酪梨醬',price:'₩25,000~',sub:'韓江鎮站',exit:'步行5分鐘',map:'에스콘디도 한남동'},
+  {id:229,name:'잭잭 이태원 (Jack Jack)',kr:'잭잭 이태원',area:'黑白大廚',cat:'other',emoji:'🍶',desc:'🍳 黑白大廚 짹짹이 出演 · 梨泰院 創意퓨전 居酒屋',must:'醬蟹義大利麵、規카쓰、제육보쌈',price:'₩28,000~',sub:'梨泰院站',exit:'3號出口步行3分鐘',map:'잭잭 이태원'},
+  {id:230,name:'에다마메 남영 (Edamame)',kr:'에다마메 남영',area:'黑白大廚',cat:'other',emoji:'🫛',desc:'🍳 黑白大廚 간귀 出演 · 南營 精緻枝豆居酒屋',must:'豬肉枝豆炒飯、냉우동、일식 炸雞',price:'₩22,000~',sub:'南營站',exit:'1號出口步行3分鐘',map:'에다마메 남영역'},
+  {id:231,name:'비채나 (Bicena) 강남',kr:'비채나',area:'黑白大廚',cat:'other',emoji:'🍽️',desc:'🍳 黑白大廚 + ⭐ 米其林1星 · 江南韓食 Fine Dining',must:'鐵甲魚烤魚套餐、傳統醬韓食套餐',price:'₩150,000~',sub:'江南站',exit:'步行8分鐘',map:'비채나 강남'},
+  // ===== 延南洞/麻浦 (232-251) =====
+  {id:232,name:'연남 이일 와인바 (2-il Wine)',kr:'연남이일',area:'延南麻浦',cat:'other',emoji:'🍷',desc:'延南洞 自然酒吧 · 韓國最潮內추럴와인',must:'自然酒配對、起司拼盤',price:'₩30,000~',sub:'弘大入口站',exit:'3號出口步行10分鐘',map:'연남이일 연남동'},
+  {id:233,name:'합정 고기리 막국수',kr:'고기리막국수 합정',area:'延南麻浦',cat:'noodles',emoji:'🍜',desc:'合井 排隊韓式蕎麥冷麵名店',must:'油麥湯冷麵、手工水肉',price:'₩13,000~',sub:'合井站',exit:'8號出口步行5分鐘',map:'고기리막국수 합정'},
+  {id:234,name:'진진 (Jinjin) 합정 본점',kr:'진진 합정',area:'延南麻浦',cat:'noodles',emoji:'🥡',desc:'⭐ 米其林必比登！합정 本店 正宗中式料理',must:'麻婆豆腐、北京烤鴨、紅燒肉',price:'₩35,000~',sub:'合井站',exit:'1號出口步行5分鐘',map:'진진 합정 본점'},
+  {id:235,name:'망원 한강 치맥 (漢江啤酒)',kr:'망원한강 치맥',area:'延南麻浦',cat:'chicken',emoji:'🍺',desc:'望遠漢江公園 치맥文化 體驗',must:'便利店炸雞＋생맥주（超便宜）',price:'₩8,000~',sub:'望遠站',exit:'1號出口步行5分鐘',map:'망원한강공원'},
+  {id:236,name:'마포 갈비 타운 (마포대교 갈비)',kr:'마포 갈비타운',area:'延南麻浦',cat:'pork',emoji:'🐷',desc:'麻浦 大學路 排骨街 · 炭火豬排骨元祖',must:'王麻浦排骨、김치 · 傳統炭火',price:'₩40,000~',sub:'麻浦站',exit:'1號出口步行3分鐘',map:'마포 갈비타운'},
+  {id:237,name:'연남동 경의선 카페거리',kr:'연남동 소셜트리카페',area:'延南麻浦',cat:'cafe',emoji:'☕',desc:'延南洞 경의선 숲길 沿線咖啡廳街',must:'生果汁、手工烘焙點心',price:'₩6,000~',sub:'弘大入口站',exit:'3號出口步行8分鐘',map:'연남동 경의선 카페거리'},
+  {id:238,name:'망원시장 즉석 떡볶이',kr:'망원시장 분식',area:'延南麻浦',cat:'noodles',emoji:'🌶️',desc:'望遠市場現炒年糕 · 在地人的宵夜',must:'現炒年糕、炸物、순대',price:'₩6,000~',sub:'望遠站',exit:'2號出口步行5分鐘',map:'망원시장 즉석떡볶이'},
+  {id:239,name:'신촌 이화 복순도가 막걸리',kr:'복순도가 이대',area:'延南麻浦',cat:'other',emoji:'🍶',desc:'梨花女大旁 傳統막걸리 專門',must:'복순도가 막걸리、두부김치、삼겹파전',price:'₩15,000~',sub:'梨大站',exit:'2號出口步行5分鐘',map:'복순도가 이대'},
+  {id:240,name:'연남동 오무라이스 집',kr:'연남동 오무라이스',area:'延南麻浦',cat:'noodles',emoji:'🍳',desc:'延南洞 手工蛋包飯 隱藏名店',must:'經典番茄醬蛋包飯、德米格拉醬版',price:'₩12,000~',sub:'弘大入口站',exit:'3號出口步行10分鐘',map:'연남동 오무라이스'},
+  {id:241,name:'Loaders 상수 (羅德斯漢堡)',kr:'로더스 상수',area:'延南麻浦',cat:'noodles',emoji:'🍔',desc:'上水洞精釀啤酒X手工漢堡 名所',must:'스모크버거、트러플감자칩、크래프트비어',price:'₩22,000~',sub:'上水站',exit:'1號出口步行5分鐘',map:'로더스 상수'},
+  {id:242,name:'연남 Despajeha (디스파헤하)',kr:'디스파헤하 연남',area:'延南麻浦',cat:'other',emoji:'🥘',desc:'延南洞 西班牙 Tapas 酒吧',must:'蒜蓉馬鈴薯、伊比利生火腿、피파스',price:'₩25,000~',sub:'弘大入口站',exit:'3號出口步行8分鐘',map:'디스파헤하 연남'},
+  {id:243,name:'합정 홍익 칼국수',kr:'홍익칼국수 합정',area:'延南麻浦',cat:'noodles',emoji:'🍜',desc:'合井 蛤蜊刀切麵老店',must:'蛤蜊刀切麵、芝麻蘑菇刀切麵、手工김치',price:'₩10,000~',sub:'合井站',exit:'步行5分鐘',map:'홍익칼국수 합정'},
+  {id:244,name:'서강 두부촌 (Seogang Tofu)',kr:'서강두부촌',area:'延南麻浦',cat:'soup',emoji:'🫘',desc:'西江 傳統豆腐料理街',must:'두부김치、泡菜嫩豆腐、두부구이정식',price:'₩12,000~',sub:'西江大站',exit:'1號出口步行5分鐘',map:'서강 두부촌'},
+  {id:245,name:'경의선 책거리 카페 (책방)',kr:'경의선 책거리',area:'延南麻浦',cat:'cafe',emoji:'📚',desc:'延南洞 書街複合文化空間咖啡廳',must:'아이스 아메리카노、에그 타르트',price:'₩6,000~',sub:'弘大入口站',exit:'3號出口步行7分鐘',map:'경의선 책거리 연남동'},
+  {id:246,name:'Mapo Galbi Town 2 (마포 갈비 2)',kr:'마포 갈비 2',area:'延南麻浦',cat:'beef',emoji:'🥩',desc:'麻浦 한우 갈비 特化 上質炭火排骨',must:'韓牛排骨、갈비탕',price:'₩45,000~',sub:'麻浦站',exit:'步行5分鐘',map:'마포 한우갈비'},
+  {id:247,name:'마포 새우장 (Mapo Shrimp Soy)',kr:'마포새우장',area:'延南麻浦',cat:'seafood',emoji:'🦐',desc:'麻浦渡頭傳統醬蝦 · 麻浦名物',must:'醬油蝦、생새우장、새우장 炒飯',price:'₩25,000~',sub:'麻浦站',exit:'1號出口步行5分鐘',map:'마포새우장'},
+  {id:248,name:'연남 카페 레이어드 본점',kr:'카페레이어드 연남',area:'延南麻浦',cat:'dessert',emoji:'🫖',desc:'英式鄉村 Scone 美夢咖啡廳',must:'伯爵茶 Scone、紅絲絨蛋糕',price:'₩10,000~',sub:'弘大入口站',exit:'3號出口步行8分鐘',map:'카페레이어드 연남'},
+  {id:249,name:'Randy\'s Donuts 연남 (랜디스)',kr:'랜디스 도넛 연남',area:'延南麻浦',cat:'dessert',emoji:'🍩',desc:'鋼鐵人最愛 美式巨型甜甜圈（韓國限定）',must:'楓糖培根甜甜圈、草莓奶油甜甜圈',price:'₩5,500~',sub:'弘大入口站',exit:'3號出口步行（延南洞區）',map:'랜디스도넛 연남'},
+  {id:250,name:'상수 앤티크 커피 (Antiques Coffee)',kr:'앤티크커피 상수',area:'延南麻浦',cat:'cafe',emoji:'☕',desc:'爆紅超濃厚奶油維也納咖啡',must:'Dirty Midnight 黑奶油咖啡',price:'₩7,500~',sub:'弘大入口站',exit:'3號出口步行4分鐘',map:'앤티크커피 연남'},
+  {id:251,name:'마포 수제 햄버거 (Mapo Burger)',kr:'마포 수제버거',area:'延南麻浦',cat:'noodles',emoji:'🍔',desc:'麻浦在地手工漢堡 · 超厚牛肉餅',must:'더블 스매시버거、트러플 감자튀김',price:'₩15,000~',sub:'麻浦站',exit:'步行5分鐘',map:'마포 수제버거'},
+  // ===== 龍山/西村/新村 (252-271) =====
+  {id:252,name:'용산 아메리칸 BBQ 립 (KBBQ Ribs)',kr:'용산 BBQ립',area:'龍山西村',cat:'other',emoji:'🍖',desc:'龍山首爾最強美式煙燻BBQ肋排',must:'煙燻肋排、牛胸肉 (Brisket)、Mac & Cheese',price:'₩35,000~',sub:'龍山站',exit:'1號出口步行5分鐘',map:'용산 아메리칸 BBQ 립'},
+  {id:253,name:'서촌 류씨 밥집 (Ryu\'s Kitchen)',kr:'류씨밥집 서촌',area:'龍山西村',cat:'soup',emoji:'🍱',desc:'西村人氣老店 超豐盛家常白飯套餐',must:'辣炒豬肉定食、나물반찬 10種',price:'₩10,000~',sub:'景福宮站',exit:'3號出口步行7分鐘',map:'류씨밥집 서촌'},
+  {id:254,name:'통인시장 도시락 카페 (엽전)',kr:'통인시장 도시락카페',area:'龍山西村',cat:'noodles',emoji:'🍱',desc:'西村 通仁市場 古錢도시락 체험 名物',must:'엽전도시락 (10樣市場料理自選)',price:'₩5,000~',sub:'景福宮站',exit:'3號出口步行5分鐘',map:'통인시장 도시락카페'},
+  {id:255,name:'서촌 해물탕 (서촌청진)',kr:'서촌 해물탕집',area:'龍山西村',cat:'seafood',emoji:'🦞',desc:'西村 海鮮火鍋 · 種類超豐富',must:'海鮮鍋（全蝦蟹모듬）、海鮮炒飯收尾',price:'₩25,000~',sub:'景福宮站',exit:'3號出口步行5分鐘',map:'서촌 해물탕'},
+  {id:256,name:'시청 청진옥 (Cheongjinok)',kr:'청진옥',area:'龍山西村',cat:'soup',emoji:'🍲',desc:'市廳 解酒湯老店 · 70年傳統',must:'황태해장국、돼지국밥',price:'₩11,000~',sub:'市廳站',exit:'3號出口步行3分鐘',map:'청진옥 시청'},
+  {id:257,name:'광화문 봉자씨네 (Bongja)',kr:'봉자씨네 광화문',area:'龍山西村',cat:'soup',emoji:'🍲',desc:'光化門 傳統된장찌개 定食 名人',must:'된장찌개定食、청국장',price:'₩9,000~',sub:'光化門站',exit:'7號出口步行3分鐘',map:'봉자씨네 광화문'},
+  {id:258,name:'신촌 삼대 국밥 (Samdae Gukbap)',kr:'신촌 삼대국밥',area:'龍山西村',cat:'soup',emoji:'🍲',desc:'新村 三代傳承 豬骨湯국밥',must:'돼지국밥、뼈해장국',price:'₩10,000~',sub:'新村站',exit:'2號出口步行3分鐘',map:'신촌 삼대국밥'},
+  {id:259,name:'이대 앞 노브레인 버거',kr:'노브레인버거 이대',area:'龍山西村',cat:'noodles',emoji:'🍔',desc:'梨花大學旁 手工漢堡 名店',must:'더블 패티 버거、크린치 감자칩',price:'₩14,000~',sub:'梨大站',exit:'2號出口步行3分鐘',map:'노브레인버거 이대'},
+  {id:260,name:'아현동 순대 촌 (Ahyeon Sundae)',kr:'아현 순대촌',area:'龍山西村',cat:'soup',emoji:'🍲',desc:'아현동 傳統 순대국밥 골목',must:'순대/모듬순대、뼈해장국',price:'₩8,000~',sub:'아현站',exit:'1號出口步行3分鐘',map:'아현동 순대촌'},
+  {id:261,name:'서울역 역전회관 (Yeokjeon Hall)',kr:'역전회관 서울역',area:'龍山西村',cat:'noodles',emoji:'🌶️',desc:'首爾站旁 老字號鐵板春川辣炒雞',must:'春川辣炒雞、炒飯',price:'₩15,000~',sub:'首爾站',exit:'3號出口步行5分鐘',map:'역전회관 서울역'},
+  {id:262,name:'용산 투플러스 한우 (2++ Hanwoo)',kr:'남영 한우촌',area:'龍山西村',cat:'beef',emoji:'🥩',desc:'南營 性價比韓牛 · 1++ 等級',must:'韓牛등심、갈비탕',price:'₩40,000~',sub:'南營站',exit:'1號出口步行5分鐘',map:'남영동 한우촌'},
+  {id:263,name:'공덕 시장 백반 (Gongdeok Baekban)',kr:'공덕 백반집',area:'龍山西村',cat:'soup',emoji:'🍱',desc:'孔德 計程車司機食堂 超豐盛白飯',must:'된장찌개백반、烤青花魚、갈치조림',price:'₩9,000~',sub:'孔德站',exit:'7號出口步行5分鐘',map:'공덕 백반집'},
+  {id:264,name:'광화문 사또 (Sato) 일식',kr:'사또 광화문',area:'龍山西村',cat:'other',emoji:'🍱',desc:'光化門 正統 Kaiseki 日式套餐',must:'懷石料理 Lunch Set、季節握壽司',price:'₩80,000~',sub:'光化門站',exit:'4號出口步行5分鐘',map:'사또 광화문 일식'},
+  {id:265,name:'삼각지 곱창 골목 (Samgakji Gopchang)',kr:'삼각지 곱창골목',area:'龍山西村',cat:'offal',emoji:'🫀',desc:'三角地 烤腸골목 · 首爾烤腸最集中地',must:'소곱창 볶음、大腸、오돌뼈',price:'₩22,000~',sub:'三角地站',exit:'1號出口步行2分鐘',map:'삼각지 곱창 골목'},
+  {id:266,name:'서촌 오월의 청춘 카페',kr:'오월의청춘 서촌',area:'龍山西村',cat:'cafe',emoji:'☕',desc:'西村 70年代復古風情咖啡廳',must:'아메리카노、手工치즈케이크',price:'₩7,000~',sub:'景福宮站',exit:'步行8分鐘',map:'오월의청춘 서촌'},
+  {id:267,name:'신촌 연세로 붕어빵 (Bungeoppang)',kr:'신촌 붕어빵',area:'龍山西村',cat:'dessert',emoji:'🐟',desc:'新村延世路冬季名物 鯛魚燒',must:'紅豆鯛魚燒、卡士達鯛魚燒',price:'₩1,000~',sub:'新村站',exit:'1號出口步行1分鐘',map:'신촌 연세로 붕어빵'},
+  {id:268,name:'용산 효창공원 보리밥',kr:'효창공원 보리밥',area:'龍山西村',cat:'soup',emoji:'🌾',desc:'孝昌公園旁 傳統 채식 大麥拌飯',must:'大麥飯、나물 4種、된장국',price:'₩10,000~',sub:'孝昌公園앞站',exit:'步行5分鐘',map:'효창공원 보리밥'},
+  {id:269,name:'Maison M (메종 엠) 한남',kr:'메종엠 한남',area:'龍山西村',cat:'other',emoji:'🥂',desc:'漢南洞 Fine Dining 法式 Bistro',must:'스테이크 타르타르、프렌치 오리 콩피',price:'₩45,000~',sub:'韓江鎮站',exit:'步行7分鐘',map:'메종엠 한남'},
+  {id:270,name:'을지로 사또 참치 (Sato Tuna)',kr:'을지로 참치집',area:'龍山西村',cat:'seafood',emoji:'🐟',desc:'乙支路 頂級鮪魚 刺身 名店',must:'다랑어 뱃살、多種鮪魚刺身拼盤',price:'₩50,000~',sub:'乙支路3街站',exit:'步行5分鐘',map:'을지로 참치집'},
+  {id:271,name:'이태원 더마파두부 (Mapadubu)',kr:'더마파두부 이태원',area:'龍山西村',cat:'noodles',emoji:'🌶️',desc:'梨泰院 超辣 四川式 麻婆豆腐 專門',must:'超辣麻婆豆腐、麻辣豆腐煎餃',price:'₩18,000~',sub:'梨泰院站',exit:'2號出口步行5分鐘',map:'더마파두부 이태원'},
+  // ===== 建大/往十里/東南圈 (272-301) =====
+  {id:272,name:'왕십리 곱창 골목 (Wangsimni Gopchang)',kr:'왕십리 곱창골목',area:'建大往十里',cat:'offal',emoji:'🫀',desc:'往十里 首爾最大 烤腸街',must:'소곱창 볶음、대창、오돌뼈',price:'₩22,000~',sub:'往十里站',exit:'7號出口步行2分鐘',map:'왕십리 곱창 골목'},
+  {id:273,name:'건대 닭발 골목 (Kondae Dakbal)',kr:'건대 닭발골목',area:'建大往十里',cat:'noodles',emoji:'🌶️',desc:'建大入口 雞腳골목 · 超辣宵夜名所',must:'닭발볶음、찜닭발、순대',price:'₩12,000~',sub:'建大入口站',exit:'1號出口步行3分鐘',map:'건대 닭발 골목'},
+  {id:274,name:'어양족발 (Eoyang Jokbal)',kr:'어양족발',area:'建大往十里',cat:'trotters',emoji:'🦵',desc:'建大 豬腳最強店 · 盤條냉면配豬腳',must:'五香豬腳、盤條冷麵',price:'₩28,000~',sub:'建大入口站',exit:'2號出口步行5分鐘',map:'어양족발 건대'},
+  {id:275,name:'뚝섬 한강 컵라면 (Cup Ramen)',kr:'뚝섬 한강 컵라면',area:'建大往十里',cat:'noodles',emoji:'🍜',desc:'纛島漢江公園 杯麵文化 體驗！首爾必做',must:'便利店杯麵＋漢江夜景（韓國文化체험）',price:'₩2,000~',sub:'纛島站',exit:'3號出口步行3分鐘',map:'뚝섬 한강공원'},
+  {id:276,name:'성수 롬곡 카페 (Romkok)',kr:'롬곡카페 성수',area:'建大往十里',cat:'cafe',emoji:'📸',desc:'聖水 鏡面反射視覺系 網美打卡咖啡廳',must:'冰淇淋、아메리카노',price:'₩9,000~',sub:'聖水站',exit:'4號出口步行5分鐘',map:'롬곡 카페 성수'},
+  {id:277,name:'뚝섬 갈비 사거리 (Ttukseom Galbi)',kr:'뚝섬 갈비사거리',area:'建大往十里',cat:'pork',emoji:'🐷',desc:'纛島 性價比 豬排骨路口',must:'돼지갈비、냉면 組合',price:'₩18,000~',sub:'纛島站',exit:'4號出口步行3分鐘',map:'뚝섬 갈비 사거리'},
+  {id:278,name:'자양동 중국 음식 타운 (Jayang China Town)',kr:'자양동 중국타운',area:'建大往十里',cat:'noodles',emoji:'🌶️',desc:'建大 紫陽洞 中式料理町 · 마라 특화',must:'마라탕、마라샹궈、취두부',price:'₩18,000~',sub:'建大入口站',exit:'5號出口步行5分鐘',map:'자양동 중국음식 타운'},
+  {id:279,name:'응봉산 해장국 (Eungbong Haejangguk)',kr:'응봉산 해장국',area:'建大往十里',cat:'soup',emoji:'🍲',desc:'應峯山登山後 해장국 名店',must:'해장국、머릿고기、김치찌개',price:'₩10,000~',sub:'應峯站',exit:'步行7分鐘',map:'응봉산 해장국'},
+  {id:280,name:'한양대 앞 쌈밥 (Ssambap)',kr:'한양대 쌈밥',area:'建大往十里',cat:'soup',emoji:'🌿',desc:'漢陽大學旁 쌈밥 定食 超豐盛',must:'쌈밥 / 제육볶음 / 된장찌개',price:'₩12,000~',sub:'漢陽大站',exit:'1號出口步行5分鐘',map:'한양대 쌈밥'},
+  {id:281,name:'성수 수제버거 브로 (Bro Burger)',kr:'브로버거 성수',area:'建大往十里',cat:'noodles',emoji:'🍔',desc:'聖水 手工漢堡 · 超厚芝士牛肉堡',must:'브로더블버거、치즈프라이',price:'₩16,000~',sub:'聖水站',exit:'3號出口步行5分鐘',map:'브로버거 성수'},
+  {id:282,name:'뚝섬 피크닉 카페 (Picnic Coffee)',kr:'피크닉카페 뚝섬',area:'建大往十里',cat:'cafe',emoji:'☕',desc:'纛島 野餐感設計咖啡廳',must:'아인슈페너、크루아상',price:'₩7,500~',sub:'纛島站',exit:'2號出口步行3分鐘',map:'피크닉카페 뚝섬'},
+  {id:283,name:'답십리 이로바 라멘 (Irova)',kr:'이로바 라멘 답십리',area:'建大往十里',cat:'noodles',emoji:'🍜',desc:'踏十里 鹽味拉麵隱藏名店',must:'시오(鹽)라멘、차슈 덮밥',price:'₩14,000~',sub:'踏十里站',exit:'2號出口步行5分鐘',map:'이로바 답십리'},
+  {id:284,name:'잠실 롯데 백화점 식품관 (Lotte Dept B1)',kr:'롯데백화점 잠실 식품관',area:'建大往十里',cat:'dessert',emoji:'🛍️',desc:'蠶室 樂天百貨地下美食館 · 韓國名品집합',must:'起司蛋糕、화과자、명란파스타',price:'₩10,000~',sub:'蠶室站',exit:'3號出口直通',map:'롯데백화점 잠실 식품관'},
+  {id:285,name:'가락시장 활어회 (Garak Fish Market)',kr:'가락시장 횟집',area:'建大往十里',cat:'seafood',emoji:'🐟',desc:'可樂市場 直銷活魚刺身 · 最新鮮最平價',must:'광어회、우럭、참돔、초밥 拼盤',price:'₩25,000~',sub:'可樂市場站',exit:'5號出口',map:'가락시장 횟집'},
+  {id:286,name:'건대 고봉민 김밥 천국 (Kobongmin)',kr:'고봉민김밥천국 건대',area:'建大往十里',cat:'noodles',emoji:'🍱',desc:'建大 高峰民김밥 · 高度コスパ 分食小吃',must:'참치마요김밥、돈까스김밥',price:'₩5,000~',sub:'建大入口站',exit:'1號出口步行3分鐘',map:'고봉민김밥천국 건대'},
+  {id:287,name:'왕십리 순대 대박 (Wangsimni Sundae)',kr:'왕십리 순대대박',area:'建大往十里',cat:'noodles',emoji:'🍡',desc:'往十里 순대 및 분식 老店',must:'순대、꽈배기、닭강정',price:'₩6,000~',sub:'往十里站',exit:'7號出口步行5分鐘',map:'왕십리 순대대박'},
+  {id:288,name:'성수동 대림 창고 (Daelim Changgo) 2',kr:'대림창고 2 성수',area:'建大往十里',cat:'cafe',emoji:'☕',desc:'聖水洞 工廠改建 精品咖啡 & 展覽空間',must:'自家烘焙手沖、草莓奶油蛋糕',price:'₩7,000~',sub:'聖水站',exit:'3號出口步行4分鐘',map:'대림창고 성수'},
+  {id:289,name:'이수 소고기 해장국 (Isu Beef)',kr:'이수 소고기해장국',area:'建大往十里',cat:'soup',emoji:'🍲',desc:'이수/동작 牛肉解酒湯 元祖',must:'소고기 해장국、소고기 미역국',price:'₩15,000~',sub:'이수站',exit:'步行5分鐘',map:'이수 소고기 해장국'},
+  {id:290,name:'천호 비짜림 피자 (Cheonho Pizza)',kr:'비짜림 천호',area:'建大往十里',cat:'noodles',emoji:'🍕',desc:'千戶洞 大왕 피자 名店',must:'고구마무스피자、불고기피자',price:'₩25,000~',sub:'千戶站',exit:'2號出口步行3分鐘',map:'비짜림 천호'},
+  {id:291,name:'강동 한우 마을 (Gangdong Hanwoo)',kr:'강동 한우마을',area:'建大往十里',cat:'beef',emoji:'🥩',desc:'江東 在地韓牛 마을 · 強江東在地指南',must:'한우 등심、한우 육회',price:'₩45,000~',sub:'江東站',exit:'3號出口步行5分鐘',map:'강동 한우마을'},
+  {id:292,name:'문정동 조광201 (Jo Gwang 201)',kr:'조광201 문정',area:'建大往十里',cat:'pork',emoji:'🐷',desc:'🍳 黑白大廚 出演！文井 創意韓食家庭料理',must:'大醬烤五花肉、手工嫩豆腐 조리',price:'₩25,000~',sub:'文井站',exit:'5號出口步行5分鐘',map:'조광201 문정동'},
+  {id:293,name:'잠실 배재호 냉면 (Bae Jaeho)',kr:'배재호 냉면 잠실',area:'建大往十里',cat:'noodles',emoji:'🍜',desc:'蠶室 元祖 냉면 名店',must:'平壤물냉면、막냉면、불고기 추가',price:'₩14,000~',sub:'蠶室站',exit:'步行5分鐘',map:'배재호냉면 잠실'},
+  {id:294,name:'성수 Tongue Planet (텅플래닛)',kr:'텅플래닛 성수',area:'建大往十里',cat:'dessert',emoji:'👅',desc:'聖水 奇幻超現實視覺系 甜點咖啡廳',must:'大舌頭造型蛋糕、繽紛水果氣泡',price:'₩15,000~',sub:'聖水站',exit:'3號出口大樓2F',map:'텅플래닛 성수'},
+  {id:295,name:'뚝섬 Bonanza Coffee (보난자)',kr:'보난자커피 뚝섬',area:'建大往十里',cat:'cafe',emoji:'☕',desc:'柏林 3大精品咖啡 뚝섬店',must:'燕麥拿鐵、現烤磅蛋糕',price:'₩7,500~',sub:'纛島站',exit:'8號出口步行3分鐘',map:'보난자커피 뚝섬'},
+  {id:296,name:'성수 Cafe Onion (카페오니언)',kr:'카페오니언 성수',area:'建大往十里',cat:'cafe',emoji:'🥐',desc:'工業廢墟風 麵包聖地 · 聖水代表咖啡廳',must:'招牌糖粉枕頭麵公 (Pandoro)、소금빵',price:'₩5,500~',sub:'聖水站',exit:'2號出口步行2分鐘',map:'카페오니언 성수'},
+  {id:297,name:'성수 Nudake (누데이크)',kr:'누데이크 성수',area:'建大往十里',cat:'dessert',emoji:'🍰',desc:'Gentle Monster 旗下 前衛甜點 聖水本店',must:'Peak 墨黑熔岩抹茶可頌蛋糕',price:'₩12,000~',sub:'聖水站',exit:'4號出口步行5分鐘',map:'누데이크 성수'},
+  {id:298,name:'성수 Scène (쎈느)',kr:'쎈느 성수',area:'建大往十里',cat:'dessert',emoji:'🍋',desc:'聖水 白色巨型地標 時尚品牌愛店 甜點',must:'手工檸檬塔、現烤可麗露',price:'₩8,000~',sub:'聖水站',exit:'4號出口步行3分鐘',map:'쎈느 성수'},
+  {id:299,name:'뚝섬 Super Matcha (수퍼말차)',kr:'수퍼말차 뚝섬',area:'建大往十里',cat:'cafe',emoji:'🍵',desc:'現刷無糖抹茶 뚝섬/聖水店',must:'抹茶草莓拿鐵、抹茶軟冰淇淋',price:'₩6,500~',sub:'纛島站',exit:'8號出口步行5分鐘',map:'수퍼말차 뚝섬'},
+  {id:300,name:'성수 Mellower (멜로워)',kr:'멜로워 성수',area:'建大往十里',cat:'cafe',emoji:'☕',desc:'冠軍咖啡師坐鎮 聖水 設計感咖啡廳',must:'糖霜熔岩可頌、髒髒拿鐵',price:'₩7,500~',sub:'聖水站',exit:'4號出口步行5分鐘',map:'멜로워 성수'},
+  {id:301,name:'성수 DOOR to 성수 (도어투)',kr:'도어투성수',area:'建大往十里',cat:'other',emoji:'🏪',desc:'GS25 高端概念便利店 聖水演武場街',must:'現榨生啤酒、現炸炸雞與熟食吧',price:'₩5,000~',sub:'聖水站',exit:'4號出口演武場街',map:'도어투성수'},
 ];
 
 let currentArea='', currentCat='', currentSearch='';
@@ -476,7 +705,7 @@ function render(){
     return true;
   });
   const grid=document.getElementById('grid');
-  document.getElementById('countLabel').textContent=`顯示 ${filtered.length} / 100 家餐廳`;
+  document.getElementById('countLabel').textContent=`顯示 ${filtered.length} / ${restaurants.length} 家餐廳`;
   if(!filtered.length){grid.innerHTML='<div class="no-result">😅 找不到符合條件的餐廳，試試調整篩選條件</div>';return;}
   grid.innerHTML=filtered.map(r=>`
 <div class="card" data-area="${r.area}">
