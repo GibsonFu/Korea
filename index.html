@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇰🇷 首爾美食旅遊攻略 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#E8003C;--blue:#003478;--gold:#FFB800;--bg:#F7F4F0;--white:#fff;--muted:#777;--border:#E5E5E5;--shadow:0 2px 14px rgba(0,0,0,0.08)}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:#1a1a1a}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#C0001A 0%,#003478 60%,#001a40 100%);color:#fff;padding:50px 20px 35px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(232,0,60,0.3) 0%,transparent 60%)}
+.flag{font-size:3.5em;display:block;margin-bottom:12px}
+.hero h1{font-size:2.2em;font-weight:900;letter-spacing:-0.5px;text-shadow:0 2px 8px rgba(0,0,0,0.4);position:relative}
+.hero p{margin-top:8px;font-size:1em;opacity:0.88;position:relative}
+.stats{display:flex;justify-content:center;gap:28px;margin-top:22px;position:relative}
+.stat-n{font-size:2em;font-weight:900;color:var(--gold)}
+.stat-l{font-size:0.75em;opacity:0.8;margin-top:-2px}
+
+/* NAV */
+nav{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.1);position:sticky;top:0;z-index:200;padding:10px 16px}
+.nav-inner{max-width:1200px;margin:0 auto}
+.search-row{display:flex;gap:8px;margin-bottom:10px}
+#searchInput{flex:1;padding:8px 16px;border:2px solid var(--border);border-radius:24px;font-size:0.9em;outline:none;transition:border .2s}
+#searchInput:focus{border-color:var(--red)}
+.clear-btn{padding:8px 16px;background:var(--red);color:#fff;border:none;border-radius:24px;cursor:pointer;font-size:0.85em;white-space:nowrap}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.fl{font-size:0.78em;color:var(--muted);font-weight:700;white-space:nowrap;margin-right:2px}
+.fb{padding:4px 12px;border:2px solid var(--border);border-radius:20px;background:#fff;cursor:pointer;font-size:0.8em;transition:all .15s;white-space:nowrap}
+.fb:hover{border-color:var(--red);color:var(--red)}
+.fb.active{background:var(--red);border-color:var(--red);color:#fff}
+.fb.area.active{background:var(--blue);border-color:var(--blue)}
+
+/* MAIN */
+main{max-width:1200px;margin:0 auto;padding:20px 16px}
+.sec-title{font-size:1.4em;font-weight:900;color:var(--blue);margin:28px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--red);display:flex;align-items:center;gap:8px}
+.count{font-size:0.85em;color:var(--muted);margin-bottom:14px}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{background:#fff;border-radius:16px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--border);transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,0.13)}
+.card[data-area="江南"]{border-top:4px solid #43A047}
+.card[data-area="明洞"]{border-top:4px solid #FB8C00}
+.card[data-area="聖水洞"]{border-top:4px solid #8E24AA}
+.card[data-area="弘大"]{border-top:4px solid #E91E63}
+.card-top{padding:14px 14px 8px;display:flex;justify-content:space-between;align-items:flex-start}
+.card-num{background:var(--blue);color:#fff;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7em;font-weight:800;flex-shrink:0}
+.badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.badge{padding:3px 9px;border-radius:12px;font-size:0.7em;font-weight:700}
+.b-area{background:#E3F2FD;color:#1565C0}
+.b-cat{background:#FFF8E1;color:#E65100}
+.card-emoji{font-size:2em;padding:0 14px 4px}
+.card-name{padding:0 14px 2px;font-size:1.05em;font-weight:800;line-height:1.3}
+.card-kr{padding:0 14px 6px;font-size:0.78em;color:var(--muted)}
+.card-desc{padding:0 14px 10px;font-size:0.82em;color:#555;line-height:1.4}
+.must{margin:0 14px 12px;background:#FFFBF0;border-radius:10px;padding:9px 11px;border-left:3px solid var(--gold)}
+.must-t{font-size:0.7em;font-weight:800;color:#D46B08;margin-bottom:3px;letter-spacing:.5px}
+.must-v{font-size:0.83em;color:#333;line-height:1.4}
+.price{display:inline-block;background:#E8F5E9;color:#2E7D32;padding:2px 8px;border-radius:10px;font-size:0.75em;font-weight:700;margin-left:4px}
+.card-foot{padding:9px 14px 13px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f2f2f2;margin-top:auto}
+.subway{display:flex;align-items:center;gap:5px;font-size:0.75em;color:#555;line-height:1.3}
+.subway-icon{font-size:1.2em}
+.map-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;background:var(--red);color:#fff;border-radius:20px;font-size:0.75em;text-decoration:none;font-weight:700;transition:background .15s;white-space:nowrap}
+.map-btn:hover{background:#B0001A}
+.no-result{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);font-size:1em}
+
+/* SUBWAY MAP */
+.subway-sec{background:#fff;border-radius:20px;padding:26px;margin:30px 0;box-shadow:var(--shadow)}
+.map-wrap{overflow-x:auto;margin-top:16px}
+.map-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:0.82em}
+.leg-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.area-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:20px}
+.area-card{border-radius:14px;padding:16px;color:#fff}
+.area-card.gn{background:linear-gradient(135deg,#2E7D32,#43A047)}
+.area-card.md{background:linear-gradient(135deg,#E65100,#FB8C00)}
+.area-card.ss{background:linear-gradient(135deg,#6A1B9A,#AB47BC)}
+.area-card.hd{background:linear-gradient(135deg,#880E4F,#E91E63)}
+.area-card h3{font-size:1em;font-weight:800;margin-bottom:6px}
+.area-card p{font-size:0.8em;opacity:0.9;line-height:1.5}
+
+/* CLINIC */
+.clinic{background:linear-gradient(135deg,#0D0D1A 0%,#1A1A3E 60%,#0A2456 100%);border-radius:20px;padding:28px;margin:30px 0;color:#fff}
+.clinic h2{font-size:1.4em;font-weight:900;display:flex;align-items:center;gap:10px}
+.clinic-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.clinic-card{background:rgba(255,255,255,0.07);border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.12)}
+.clinic-card h3{color:var(--gold);font-size:0.9em;margin-bottom:10px;font-weight:800;letter-spacing:.5px}
+.clinic-card li{font-size:0.84em;padding:3px 0;opacity:0.9;list-style:none}
+.clinic-card li::before{content:'✦ ';color:var(--gold);font-size:0.75em}
+.clinic-info{margin-top:8px;font-size:0.85em;opacity:0.85;line-height:1.6}
+.clinic-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.clinic-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:24px;text-decoration:none;font-weight:700;font-size:0.85em;transition:opacity .15s}
+.clinic-btn:hover{opacity:0.85}
+.btn-red{background:var(--red);color:#fff}
+.btn-gold{background:var(--gold);color:#000}
+
+footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:0.8em;border-top:1px solid var(--border);margin-top:30px}
+
+@media(max-width:700px){
+  .hero h1{font-size:1.6em}
+  .stats{gap:16px}
+  .stat-n{font-size:1.5em}
+  .clinic-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="hero">
+  <span class="flag">🇰🇷</span>
+  <h1>首爾美食旅遊攻略 2026</h1>
+  <p>100家精選餐廳 · 江南 · 明洞 · 聖水洞 · 弘大 · 附地鐵交通指南</p>
+  <div class="stats">
+    <div><div class="stat-n">100</div><div class="stat-l">精選餐廳</div></div>
+    <div><div class="stat-n">4</div><div class="stat-l">熱門商圈</div></div>
+    <div><div class="stat-n">10+</div><div class="stat-l">美食類別</div></div>
+    <div><div class="stat-n">1</div><div class="stat-l">醫美診所</div></div>
+  </div>
+</div>
+</header>
+
+<nav>
+<div class="nav-inner">
+  <div class="search-row">
+    <input type="text" id="searchInput" placeholder="🔍 搜尋餐廳名稱、菜色、地鐵站...">
+    <button class="clear-btn" onclick="clearAll()">清除篩選</button>
+  </div>
+  <div class="filter-row">
+    <span class="fl">商圈：</span>
+    <button class="fb area active" data-area="" onclick="setArea(this)">全部</button>
+    <button class="fb area" data-area="江南" onclick="setArea(this)">🏙 江南</button>
+    <button class="fb area" data-area="明洞" onclick="setArea(this)">🛍 明洞</button>
+    <button class="fb area" data-area="聖水洞" onclick="setArea(this)">🏭 聖水洞</button>
+    <button class="fb area" data-area="弘大" onclick="setArea(this)">🎸 弘大</button>
+  </div>
+  <div class="filter-row">
+    <span class="fl">類別：</span>
+    <button class="fb cat active" data-cat="" onclick="setCat(this)">全部</button>
+    <button class="fb cat" data-cat="beef" onclick="setCat(this)">🥩 韓牛</button>
+    <button class="fb cat" data-cat="pork" onclick="setCat(this)">🐷 豬肉燒烤</button>
+    <button class="fb cat" data-cat="chicken" onclick="setCat(this)">🍗 炸雞</button>
+    <button class="fb cat" data-cat="seafood" onclick="setCat(this)">🦀 海鮮醬蟹</button>
+    <button class="fb cat" data-cat="dessert" onclick="setCat(this)">🍰 甜點</button>
+    <button class="fb cat" data-cat="cafe" onclick="setCat(this)">☕ 咖啡麵包</button>
+    <button class="fb cat" data-cat="noodles" onclick="setCat(this)">🍜 麵食小吃</button>
+    <button class="fb cat" data-cat="soup" onclick="setCat(this)">🍲 湯品粥品</button>
+    <button class="fb cat" data-cat="offal" onclick="setCat(this)">🫀 烤腸牛雜</button>
+    <button class="fb cat" data-cat="trotters" onclick="setCat(this)">🦵 豬腳</button>
+    <button class="fb cat" data-cat="other" onclick="setCat(this)">🥞 其他</button>
+  </div>
+</div>
+</nav>
+
+<main>
+  <div class="sec-title">🍽 精選美食地圖</div>
+  <div class="count" id="countLabel">顯示 100 家餐廳</div>
+  <div class="grid" id="grid"></div>
+
+  <!-- SUBWAY MAP -->
+  <div class="sec-title" style="margin-top:40px">🚇 首爾地鐵路線示意圖</div>
+  <div class="subway-sec">
+    <p style="color:#666;font-size:0.85em">以下為本攻略涵蓋四大商圈的關鍵地鐵站示意圖，顏色對應實際路線。點選地圖連結可開啟 Google Maps 導航。</p>
+    <div class="map-wrap">
+<svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg" style="min-width:600px;width:100%;max-width:820px">
+  <rect width="820" height="340" fill="#F8F9FA" rx="12"/>
+
+  <!-- Line 2 Green - simplified arc from Hongdae through Euljiro to Gangnam to Seongsu -->
+  <path d="M 80 160 Q 120 80 200 60 Q 320 40 420 60 Q 500 75 550 100 Q 590 120 600 160 Q 610 200 580 240 Q 540 280 460 290 Q 380 300 300 280 Q 220 260 160 220 Q 110 195 80 160Z" stroke="#43A047" stroke-width="7" fill="none" opacity="0.6"/>
+  <!-- Line 3 Orange - Apgujeong/Sinsa area -->
+  <line x1="480" y1="290" x2="620" y2="175" stroke="#FB8C00" stroke-width="7" opacity="0.6"/>
+  <!-- Line 4 Blue - Myeongdong area -->
+  <line x1="300" y1="55" x2="380" y2="175" stroke="#2196F3" stroke-width="7" opacity="0.6"/>
+  <!-- Suinbundang Gold - Seongsu to Apgujeong Rodeo to Gangnam -->
+  <line x1="590" y1="165" x2="680" y2="165" stroke="#FFB800" stroke-width="7" opacity="0.6"/>
+  <!-- AREX Purple - Hongdae to Seoul Station -->
+  <line x1="80" y1="160" x2="250" y2="130" stroke="#7B1FA2" stroke-width="4" stroke-dasharray="8 4" opacity="0.6"/>
+
+  <!-- STATIONS -->
+  <!-- Hongdae (Line2, AREX) -->
+  <circle cx="80" cy="160" r="10" fill="#fff" stroke="#43A047" stroke-width="3"/>
+  <circle cx="80" cy="160" r="4" fill="#43A047"/>
+  <text x="80" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#333">弘大入口</text>
+  <text x="80" y="203" text-anchor="middle" font-size="9" fill="#666">홍대입구</text>
+  <rect x="58" y="145" width="44" height="14" rx="7" fill="#E91E63" opacity="0.2"/>
+  <text x="80" y="156" text-anchor="middle" font-size="8" fill="#880E4F" font-weight="700">弘大商圈</text>
+
+  <!-- Euljiro (Line2) -->
+  <circle cx="320" cy="58" r="8" fill="#fff" stroke="#43A047" stroke-width="3"/>
+  <circle cx="320" cy="58" r="3" fill="#43A047"/>
+  <text x="320" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#333">乙支路入口</text>
+  <text x="320" y="36" text-anchor="middle" font-size="9" fill="#666">을지로입구</text>
+
+  <!-- Myeongdong (Line4) -->
+  <circle cx="380" cy="175" r="10" fill="#fff" stroke="#2196F3" stroke-width="3"/>
+  <circle cx="380" cy="175" r="4" fill="#2196F3"/>
+  <text x="380" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="#333">明洞</text>
+  <text x="380" y="215" text-anchor="middle" font-size="9" fill="#666">명동</text>
+  <rect x="355" y="155" width="50" height="14" rx="7" fill="#FB8C00" opacity="0.2"/>
+  <text x="380" y="166" text-anchor="middle" font-size="8" fill="#E65100" font-weight="700">明洞商圈</text>
+
+  <!-- Gangnam (Line2, Sinbundang) -->
+  <circle cx="580" cy="240" r="11" fill="#fff" stroke="#43A047" stroke-width="3"/>
+  <circle cx="580" cy="240" r="5" fill="#FFB800"/>
+  <text x="580" y="268" text-anchor="middle" font-size="11" font-weight="700" fill="#333">江南</text>
+  <text x="580" y="281" text-anchor="middle" font-size="9" fill="#666">강남</text>
+  <rect x="552" y="218" width="56" height="14" rx="7" fill="#43A047" opacity="0.2"/>
+  <text x="580" y="229" text-anchor="middle" font-size="8" fill="#2E7D32" font-weight="700">江南商圈</text>
+
+  <!-- Sinsa (Line3) -->
+  <circle cx="530" cy="215" r="7" fill="#fff" stroke="#FB8C00" stroke-width="2.5"/>
+  <text x="530" y="205" text-anchor="middle" font-size="9" font-weight="700" fill="#333">新沙</text>
+
+  <!-- Apgujeong (Line3) / Apgujeong Rodeo (Suinbundang) -->
+  <circle cx="620" cy="175" r="9" fill="#fff" stroke="#FB8C00" stroke-width="3"/>
+  <circle cx="620" cy="175" r="3.5" fill="#FFB800"/>
+  <text x="650" y="170" text-anchor="start" font-size="9" font-weight="700" fill="#333">압구정로데오</text>
+  <text x="650" y="181" text-anchor="start" font-size="8" fill="#666">Dr.Tune 診所附近</text>
+
+  <!-- Seongsu (Line2) -->
+  <circle cx="590" cy="160" r="10" fill="#fff" stroke="#43A047" stroke-width="3"/>
+  <circle cx="590" cy="160" r="4" fill="#43A047"/>
+  <text x="590" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#333">聖水</text>
+  <text x="590" y="137" text-anchor="middle" font-size="9" fill="#666">성수</text>
+  <rect x="560" y="115" width="60" height="14" rx="7" fill="#8E24AA" opacity="0.2"/>
+  <text x="590" y="126" text-anchor="middle" font-size="8" fill="#6A1B9A" font-weight="700">聖水洞商圈</text>
+
+  <!-- Ttukseom (Line2) -->
+  <circle cx="545" cy="148" r="7" fill="#fff" stroke="#43A047" stroke-width="2.5"/>
+  <text x="545" y="138" text-anchor="middle" font-size="9" font-weight="700" fill="#333">纛島</text>
+
+  <!-- Seoul Forest (Suinbundang) -->
+  <circle cx="680" cy="165" r="7" fill="#fff" stroke="#FFB800" stroke-width="2.5"/>
+  <text x="700" y="162" text-anchor="start" font-size="9" font-weight="700" fill="#333">首爾林</text>
+
+  <!-- Yangjae (Line3) -->
+  <circle cx="600" cy="290" r="7" fill="#fff" stroke="#FB8C00" stroke-width="2.5"/>
+  <text x="600" y="310" text-anchor="middle" font-size="9" font-weight="700" fill="#333">良才</text>
+
+  <!-- Yeoksamn (Line2) -->
+  <circle cx="530" cy="265" r="7" fill="#fff" stroke="#43A047" stroke-width="2.5"/>
+  <text x="530" y="282" text-anchor="middle" font-size="9" font-weight="700" fill="#333">驛三</text>
+
+  <!-- Seocho (Line2) -->
+  <circle cx="460" cy="285" r="7" fill="#fff" stroke="#43A047" stroke-width="2.5"/>
+  <text x="460" y="302" text-anchor="middle" font-size="9" font-weight="700" fill="#333">瑞草</text>
+
+  <!-- Express Bus Terminal (Line3,7,9) -->
+  <circle cx="480" cy="290" r="7" fill="#fff" stroke="#FB8C00" stroke-width="2.5"/>
+  <text x="475" y="315" text-anchor="middle" font-size="8" fill="#333">高速巴士站</text>
+
+  <!-- Hapjeong (Line2) -->
+  <circle cx="130" cy="185" r="7" fill="#fff" stroke="#43A047" stroke-width="2.5"/>
+  <text x="130" y="202" text-anchor="middle" font-size="9" fill="#333">合井</text>
+
+  <!-- Seoul Station label -->
+  <circle cx="250" cy="130" r="8" fill="#fff" stroke="#7B1FA2" stroke-width="2.5"/>
+  <text x="250" y="118" text-anchor="middle" font-size="9" font-weight="700" fill="#333">首爾站</text>
+  <text x="250" y="107" text-anchor="middle" font-size="8" fill="#666">서울역</text>
+
+  <!-- Legend title -->
+  <text x="20" y="310" font-size="10" font-weight="700" fill="#555">路線說明：</text>
+  <line x1="20" y1="322" x2="40" y2="322" stroke="#43A047" stroke-width="5"/>
+  <text x="44" y="326" font-size="9" fill="#333">2號線</text>
+  <line x1="90" y1="322" x2="110" y2="322" stroke="#2196F3" stroke-width="5"/>
+  <text x="114" y="326" font-size="9" fill="#333">4號線</text>
+  <line x1="160" y1="322" x2="180" y2="322" stroke="#FB8C00" stroke-width="5"/>
+  <text x="184" y="326" font-size="9" fill="#333">3號線</text>
+  <line x1="230" y1="322" x2="250" y2="322" stroke="#FFB800" stroke-width="5"/>
+  <text x="254" y="326" font-size="9" fill="#333">水仁盆唐線</text>
+  <line x1="330" y1="322" x2="350" y2="322" stroke="#7B1FA2" stroke-width="4" stroke-dasharray="5 3"/>
+  <text x="354" y="326" font-size="9" fill="#333">機場鐵道</text>
+</svg>
+    </div>
+
+    <div class="area-cards">
+      <div class="area-card gn">
+        <h3>🏙 江南商圈 (1-25號)</h3>
+        <p>🚇 地鐵 2號線・新盆唐線<br>📍 <strong>江南站</strong> 各出口步行<br>搭乘地鐵至江南站 (강남역) 即達</p>
+      </div>
+      <div class="area-card md">
+        <h3>🛍 明洞商圈 (26-50號)</h3>
+        <p>🚇 地鐵 4號線・2號線<br>📍 <strong>明洞站</strong> 或 <strong>乙支路入口站</strong><br>4號線明洞站下車最便利</p>
+      </div>
+      <div class="area-card ss">
+        <h3>🏭 聖水洞商圈 (51-75號)</h3>
+        <p>🚇 地鐵 2號線・水仁盆唐線<br>📍 <strong>聖水站</strong> 或 <strong>纛島站</strong><br>亦可由首爾林站步行串聯</p>
+      </div>
+      <div class="area-card hd">
+        <h3>🎸 弘大商圈 (76-100號)</h3>
+        <p>🚇 地鐵 2號線・機場鐵道<br>📍 <strong>弘大入口站</strong> (홍대입구역)<br>9號出口為弘大最核心出口</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DR TUNE CLINIC -->
+  <div class="sec-title">💉 醫美診所推薦</div>
+  <div class="clinic">
+    <h2>💎 Salon de Dr. Tune's Clinic</h2>
+    <p style="font-size:0.88em;opacity:0.8;margin-top:6px">韓國清潭洞頂級抗老醫美診所 · 首爾江南區</p>
+    <div class="clinic-grid">
+      <div class="clinic-card">
+        <h3>📍 地點與交通</h3>
+        <ul>
+          <li>地址：首爾市江南區 清潭洞（청담동）</li>
+          <li>🚇 7號線 <strong>청담역（清潭站）</strong> 步行約8分鐘</li>
+          <li>🚇 水仁盆唐線 <strong>압구정로데오역</strong> 步行約10分鐘</li>
+          <li>建議搭計程車或Kakao Taxi前往</li>
+          <li>官網：salondedrtunes.kr</li>
+        </ul>
+      </div>
+      <div class="clinic-card">
+        <h3>✨ 招牌療程</h3>
+        <ul>
+          <li>Ultherapy 超聲刀 (筋膜提拉)</li>
+          <li>Thermage 熱瑪吉 (皮膚緊緻)</li>
+          <li>Rejuran 青春水光針</li>
+          <li>幹細胞再生療程</li>
+          <li>雷射拉皮與膠原蛋白刺激</li>
+          <li>私人VIP包廂、全程頂級服務</li>
+        </ul>
+      </div>
+      <div class="clinic-card">
+        <h3>⭐ 診所特色</h3>
+        <ul>
+          <li>由全球 Key Doctor Na 醫師領衔</li>
+          <li>清潭洞奢華私人醫美體驗</li>
+          <li>強調完整休息與深度恢復</li>
+          <li>提供國際患者專屬服務</li>
+          <li>高端技術 × 頂級住宅式氛圍</li>
+        </ul>
+      </div>
+      <div class="clinic-card">
+        <h3>📞 預約建議</h3>
+        <ul>
+          <li>建議至少提前 1-2 週預約</li>
+          <li>可透過 Medical Travel Korea 協助預約中文服務</li>
+          <li>攜帶護照與過去醫療紀錄</li>
+          <li>術前不宜飲酒或使用血液稀釋藥物</li>
+          <li>建議術後安排 1-2 天休息</li>
+        </ul>
+      </div>
+    </div>
+    <div class="clinic-btns">
+      <a class="clinic-btn btn-red" href="https://www.google.com/maps/search/Salon+de+Dr+Tune+청담동+서울" target="_blank">📍 Google Maps 導航</a>
+      <a class="clinic-btn btn-gold" href="https://salondedrtunes.kr" target="_blank">🌐 官方網站</a>
+      <a class="clinic-btn" style="background:rgba(255,255,255,0.15);color:#fff" href="https://medicaltravelkorea.com/zh-Hant/clinic/1634816" target="_blank">📋 中文預約資訊</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>🇰🇷 首爾美食旅遊攻略 2026 · 資料來源：精選美食指南 PDF · 資訊僅供參考，價格與營業時間請以店家公告為準</p>
+  <p style="margin-top:6px">出發前建議至 Google Maps 確認最新營業資訊 ✈️</p>
+</footer>
+
+<script>
+const catNames={beef:'韓牛',pork:'豬肉燒烤',chicken:'炸雞',seafood:'海鮮醬蟹',dessert:'甜點',cafe:'咖啡麵包',noodles:'麵食小吃',soup:'湯品粥品',offal:'烤腸牛雜',trotters:'豬腳',other:'其他'};
+
+const restaurants=[
+  {id:1,name:'倉庫43',kr:'창고43',area:'江南',cat:'beef',emoji:'🥩',desc:'頂級韓牛 / 鐵板牛排',must:'倉庫特選熟成韓牛',price:'₩57,000~',sub:'江南站',exit:'4號出口（大樓B1）',map:'창고43 강남'},
+  {id:2,name:'됏소 (Doetso)',kr:'됏소',area:'江南',cat:'beef',emoji:'🥩',desc:'環保無抗生素韓牛、豬肉',must:'安城頂級韓牛拼盤、熟成豬五花',price:'₩40,000~',sub:'江南站',exit:'5號出口步行2分鐘',map:'됏소 강남'},
+  {id:3,name:'一片里脊 江南店',kr:'일편등심 강남',area:'江南',cat:'beef',emoji:'🥩',desc:'1++最高級No.9大理石紋韓牛',must:'特級雪花里脊肉、板腱肉',price:'₩80,000~',sub:'江南站',exit:'11號出口步行3分鐘',map:'일편등심 강남'},
+  {id:4,name:'清潭等深',kr:'청담등심',area:'江南',cat:'beef',emoji:'🥩',desc:'酒店式高級韓牛（720小時熟成）',must:'專利交叉熟成厚切韓牛',price:'₩70,000~',sub:'江南站',exit:'5號出口步行4分鐘',map:'청담등심'},
+  {id:5,name:'고깃집 烈',kr:'고깃집 열',area:'江南',cat:'pork',emoji:'🐷',desc:'熟成豬肉與熱門韓牛',must:'336小時熟成梅花肉、豬肋排',price:'₩20,000~',sub:'江南站',exit:'5號出口步行4分鐘',map:'고깃집 열 강남'},
+  {id:6,name:'肉典食堂 4號店',kr:'육전식당',area:'江南',cat:'pork',emoji:'🐷',desc:'頂級厚切烤豬肉',must:'爆汁厚切豬五花、梅花肉',price:'₩18,000~',sub:'江南站',exit:'1號出口步行3分鐘',map:'육전식당 4호점 강남'},
+  {id:7,name:'한판도 (Hanpando)',kr:'한판도',area:'江南',cat:'pork',emoji:'🐷',desc:'頂級烤豬肉、活鮑魚',must:'戰斧豬排配活烤鮑魚組合',price:'₩30,000~',sub:'江南站',exit:'1號出口步行5分鐘',map:'한판도 강남'},
+  {id:8,name:'金仁福的廣平',kr:'광평',area:'江南',cat:'noodles',emoji:'🍜',desc:'平壤冷麵與炭烤肉',must:'骨董麵、平壤水冷麵、烤黑豬肉',price:'₩15,000~',sub:'三成中央站',exit:'或江南驛周邊',map:'광평 강남 냉면'},
+  {id:9,name:'韓女士醬蟹',kr:'한여사간장게장',area:'江南',cat:'seafood',emoji:'🦀',desc:'私房頂級醬油螃蟹',must:'爆膏母醬蟹、奢華蟹膏拌飯',price:'₩50,000~',sub:'瑞草站',exit:'1號出口步行3分鐘',map:'한여사간장게장 서초'},
+  {id:10,name:'新沙煎餅',kr:'신사전',area:'江南',cat:'other',emoji:'🥞',desc:'餐酒館 / 傳統煎餅與馬格利',must:'綜合煎餅、現切蜂巢馬格利酒',price:'₩20,000~',sub:'新沙站',exit:'8號出口步行5分鐘',map:'신사전 신사동'},
+  {id:11,name:'永東豬腳',kr:'영동족발',area:'江南',cat:'trotters',emoji:'🦵',desc:'首爾三大豬腳老字號',must:'香糯Q彈熱豬腳、盤條冷麵',price:'₩30,000~',sub:'良才站',exit:'5號出口步行6分鐘',map:'영동족발 강남'},
+  {id:12,name:'땀땀 (TamTam)',kr:'땀땀',area:'江南',cat:'noodles',emoji:'🍜',desc:'話題排隊 / 越南小吃',must:'越式酸辣牛小排大腸米線',price:'₩16,000~',sub:'江南站',exit:'11號出口步行4分鐘',map:'땀땀 강남'},
+  {id:13,name:'凌晨家',kr:'새벽집',area:'江南',cat:'beef',emoji:'🥩',desc:'24小時清潭老字號肉食',must:'韓牛生牛肉拌飯、鮮牛血解酒湯',price:'₩20,000~',sub:'清潭站',exit:'江南區廳站搭計程車',map:'새벽집 청담'},
+  {id:14,name:'媽媽大腸',kr:'어머니대창',area:'江南',cat:'offal',emoji:'🫀',desc:'韓式炭烤牛腸專賣',must:'烤牛大腸、綜合牛雜、起司炒飯',price:'₩22,000~',sub:'江南站',exit:'10號出口步行5分鐘',map:'어머니대창 강남'},
+  {id:15,name:'柳氏辣炒雞排 江南店',kr:'유씨닭갈비 강남',area:'江南',cat:'noodles',emoji:'🌶️',desc:'經典春川辣炒雞',must:'起司噴泉辣炒雞排',price:'₩15,000~',sub:'江南站',exit:'11號出口步行3分鐘',map:'유씨닭갈비 강남'},
+  {id:16,name:'永登大腸',kr:'영등양대창',area:'江南',cat:'offal',emoji:'🫀',desc:'網美風烤牛腸',must:'特級大腸、烤牛胃、大醬麵',price:'₩25,000~',sub:'江南站',exit:'10號出口巷弄內',map:'영등양대창 강남'},
+  {id:17,name:'三多淵',kr:'삼다연',area:'江南',cat:'pork',emoji:'🐷',desc:'濟州黑豬肉專賣',must:'炭烤濟州帶皮黑豬五花肉',price:'₩20,000~',sub:'驛三站',exit:'8號出口步行5分鐘',map:'삼다연 역삼'},
+  {id:18,name:'Knotted Donut 江南',kr:'낫티드 도넛 강남',area:'江南',cat:'dessert',emoji:'🍩',desc:'韓國爆紅國民甜甜圈',must:'香草卡士達、伯爵茶甜甜圈',price:'₩4,500~',sub:'江南站',exit:'10號出口直通大樓',map:'낫티드 도넛 강남'},
+  {id:19,name:'Standard System',kr:'스탠다드 시스템',area:'江南',cat:'cafe',emoji:'☕',desc:'冠軍手沖、職人咖啡',must:'Honeybee 蜂巢維也納咖啡',price:'₩7,000~',sub:'新沙站',exit:'狎鷗亭羅德奧站',map:'스탠다드 시스템 강남'},
+  {id:20,name:'Fritz Coffee 瑞草店',kr:'프릳츠 서초',area:'江南',cat:'cafe',emoji:'☕',desc:'復古工業風麵包咖啡廳',must:'自家烘焙手沖咖啡、老派可頌',price:'₩6,000~',sub:'良才站',exit:'2號出口步行3分鐘',map:'프릳츠 서초점'},
+  {id:21,name:'Gontran Cherrier 江南',kr:'공트란 쉐리에 강남',area:'江南',cat:'cafe',emoji:'🥐',desc:'法式頂級烘焙甜點',must:'巴黎神級可頌、法式千層派',price:'₩6,500~',sub:'鶴洞站',exit:'江南新沙周邊',map:'공트란 쉐리에 강남'},
+  {id:22,name:'Super Matcha 江南新世界',kr:'수퍼말차 강남',area:'江南',cat:'cafe',emoji:'🍵',desc:'純天然無糖抹茶飲料',must:'濃抹茶拿鐵',price:'₩6,500~',sub:'高速巴士客運站',exit:'新世界B1',map:'수퍼말차 강남 신세계'},
+  {id:23,name:'Blue Bottle 江南N塔',kr:'블루보틀 강남',area:'江南',cat:'cafe',emoji:'☕',desc:'精品咖啡 / 輕食',must:'經典手沖、紐奧良冷泡冰淇淋',price:'₩7,000~',sub:'江南站',exit:'12號出口步行3分鐘',map:'블루보틀 강남'},
+  {id:24,name:'Minos (미노스)',kr:'미노스',area:'江南',cat:'dessert',emoji:'🍰',desc:'江南貴婦級下午茶',must:'提拉米蘇、法式手工水果塔',price:'₩15,000~',sub:'狎鷗亭站',exit:'2號出口',map:'미노스 압구정'},
+  {id:25,name:'Cafe Campagna',kr:'카페캄파냐',area:'江南',cat:'cafe',emoji:'☕',desc:'歐式文青咖啡與三明治',must:'爆漿熱壓火腿起司三明治',price:'₩9,000~',sub:'江南站',exit:'9號出口巷弄',map:'카페캄파냐 강남'},
+  {id:26,name:'王妃家 總店',kr:'왕비집',area:'明洞',cat:'beef',emoji:'🥩',desc:'高級炭烤韓牛與定食',must:'炭烤韓牛排骨肉、豬排骨定食',price:'₩30,000~',sub:'明洞站',exit:'9號出口步行3分鐘',map:'왕비집 명동'},
+  {id:27,name:'明洞韓牛房',kr:'명동한우방',area:'明洞',cat:'beef',emoji:'🥩',desc:'桌邊代烤高品質韓牛',must:'韓牛里脊、帶骨牛小排套餐',price:'₩50,000~',sub:'明洞站',exit:'8號出口步行4分鐘',map:'명동한우방'},
+  {id:28,name:'明洞餃子',kr:'명동교자',area:'明洞',cat:'noodles',emoji:'🥟',desc:'米其林必比登永久常客',must:'招牌刀削麵、皮薄汁多蒸餃',price:'₩11,000~',sub:'明洞站',exit:'8號出口步行3分鐘',map:'명동교자'},
+  {id:29,name:'荒謬的生肉',kr:'엉터리생고기',area:'明洞',cat:'pork',emoji:'🐷',desc:'平價高CP值烤肉吃到飽',must:'厚切五花肉+大醬湯無限續',price:'₩14,900~',sub:'明洞站',exit:'6號出口步行5分鐘',map:'엉터리생고기 명동'},
+  {id:30,name:'滿足五香豬腳 明洞店',kr:'만족오향족발',area:'明洞',cat:'trotters',emoji:'🦵',desc:'米其林推薦、首爾三大豬腳',must:'五香熱豬腳、免費附贈小切麵湯',price:'₩25,000~',sub:'乙支路入口站',exit:'5號出口步行3分鐘',map:'만족오향족발 명동'},
+  {id:31,name:'豬腳小姐',kr:'미쓰족발',area:'明洞',cat:'trotters',emoji:'🦵',desc:'話題蒜味烤豬腳',must:'爆量特製大蒜泥豬腳',price:'₩22,000~',sub:'乙支路入口站',exit:'5號出口步行3分鐘',map:'미쓰족발 명동'},
+  {id:32,name:'元堂馬鈴薯排骨湯 2號店',kr:'원당감자탕',area:'明洞',cat:'soup',emoji:'🍲',desc:'24小時溫暖大骨湯飯',must:'馬鈴薯排骨鍋、個人獨享砂鍋',price:'₩12,000~',sub:'明洞站',exit:'5號出口步行2分鐘',map:'원당감자탕 명동'},
+  {id:33,name:'神仙雪濃湯',kr:'신선설농탕',area:'明洞',cat:'soup',emoji:'🍲',desc:'純牛骨慢熬白湯',must:'純沙骨雪濃湯、年糕餃子雪濃湯',price:'₩12,000~',sub:'明洞站',exit:'6號或8號出口步行6分鐘',map:'신선설농탕 명동'},
+  {id:34,name:'味成屋',kr:'미성옥',area:'明洞',cat:'soup',emoji:'🍲',desc:'在地老饕私房雪濃湯（老字號）',must:'雪濃湯、清燉白切牛肉盤（極推）',price:'₩11,000~',sub:'乙支路入口站',exit:'6號出口步行4分鐘',map:'미성옥 을지로'},
+  {id:35,name:'百濟蔘雞湯',kr:'백제삼계탕',area:'明洞',cat:'soup',emoji:'🍲',desc:'六十年老店、極致滋補',must:'烏骨雞蔘雞湯、山蔘培養根蔘湯',price:'₩17,000~',sub:'明洞站',exit:'6號出口步行5分鐘',map:'백제삼계탕 명동'},
+  {id:36,name:'咸草醬蟹',kr:'함초간장게장',area:'明洞',cat:'seafood',emoji:'🦀',desc:'咸草天然醃製醬油螃蟹',must:'醬油螃蟹海苔拌飯組合',price:'₩30,000~',sub:'明洞站',exit:'8號出口步行2分鐘',map:'함초간장게장 명동'},
+  {id:37,name:'世光烤腸 明洞店',kr:'세광양대창 명동',area:'明洞',cat:'offal',emoji:'🫀',desc:'炭火熟成牛大腸、牛肚',must:'炭烤綜合大腸、大腸炒飯',price:'₩20,000~',sub:'乙支路入口站',exit:'5號出口步行3分鐘',map:'세광양대창 명동'},
+  {id:38,name:'BBANDAK BBANDAK',kr:'빤닥빤닥',area:'明洞',cat:'noodles',emoji:'🌶️',desc:'創意起司辣炒雞排',must:'煎餅起司雙拼辣炒雞排',price:'₩14,000~',sub:'明洞站',exit:'6號出口步行4分鐘',map:'빤닥빤닥 명동'},
+  {id:39,name:'明洞一隻雞',kr:'명동닭한마리',area:'明洞',cat:'soup',emoji:'🍗',desc:'濃郁大蒜清燉全雞',must:'大蒜一隻雞、手工刀切麵',price:'₩20,000~',sub:'明洞站',exit:'8號出口步行3分鐘',map:'명동닭한마리'},
+  {id:40,name:'本粥 明洞店',kr:'본죽 명동',area:'明洞',cat:'soup',emoji:'🥣',desc:'韓國傳統養生大份量粥品',must:'鮑魚粥、烤肉章魚辣粥',price:'₩9,000~',sub:'明洞站',exit:'6號出口步行3分鐘',map:'본죽 명동'},
+  {id:41,name:'Isaac Toast 明洞聖堂店',kr:'이삭토스트 명동성당',area:'明洞',cat:'noodles',emoji:'🍞',desc:'鐵板奶油吐司早餐天王',must:'培根馬鈴薯披薩吐司',price:'₩4,500~',sub:'明洞站',exit:'8號出口步行5分鐘',map:'이삭토스트 명동성당'},
+  {id:42,name:'BHC炸雞 明洞本店',kr:'BHC치킨 명동',area:'明洞',cat:'chicken',emoji:'🍗',desc:'全智賢代言、口味豐富炸雞',must:'香甜奶酪粉炸雞 (Bburinkle)',price:'₩20,000~',sub:'乙支路入口站',exit:'5號出口步行4分鐘',map:'BHC치킨 명동'},
+  {id:43,name:'BBQ炸雞 明洞星空店',kr:'BBQ치킨 명동',area:'明洞',cat:'chicken',emoji:'🍗',desc:'韓劇出鏡率最高連鎖炸雞',must:'黃金橄欖原味+調味半半炸雞',price:'₩20,000~',sub:'明洞站',exit:'10號出口步行2分鐘',map:'BBQ치킨 명동'},
+  {id:44,name:'柳家辣炒雞排 明洞1號店',kr:'유가네닭갈비 명동',area:'明洞',cat:'noodles',emoji:'🌶️',desc:'經典連鎖辣炒雞肉',must:'鐵板起司圈辣炒雞肉、炒飯',price:'₩13,000~',sub:'明洞站',exit:'6號出口步行4分鐘',map:'유가네닭갈비 명동'},
+  {id:45,name:'The Spot Fabulous',kr:'더 스팟 파블러스',area:'明洞',cat:'dessert',emoji:'🎂',desc:'工業復古巨型網美咖啡廳',must:'季節無花果塔、法式金融家蛋糕',price:'₩12,000~',sub:'明洞站',exit:'5號出口（中國大使館旁）',map:'더 스팟 파블러스 명동'},
+  {id:46,name:'Poem Cafe (포엠)',kr:'포엠',area:'明洞',cat:'dessert',emoji:'🍰',desc:'溫馨復古高顏值甜點店',must:'巧克力草莓鬆餅、Oreo沙冰',price:'₩10,000~',sub:'明洞站',exit:'6號出口步行4分鐘',map:'포엠 카페 명동'},
+  {id:47,name:'Beansbins Waffle 明洞',kr:'빈스빈스와플 명동',area:'明洞',cat:'dessert',emoji:'🧇',desc:'頂級現烤鬆餅老字號',must:'爆量新鮮草莓鬆餅（季節限定）',price:'₩12,000~',sub:'明洞站',exit:'5號出口直進大樓2F',map:'빈스빈스와플 명동'},
+  {id:48,name:'Blue Bottle 明洞',kr:'블루보틀 명동',area:'明洞',cat:'cafe',emoji:'☕',desc:'精品外帶咖啡概念店',must:'限定手沖豆咖啡、熱鬆餅棒',price:'₩7,000~',sub:'明洞站',exit:'6號出口步行3分鐘',map:'블루보틀 명동'},
+  {id:49,name:'明洞夜市小吃攤',kr:'명동 야시장',area:'明洞',cat:'noodles',emoji:'🌮',desc:'街頭小吃集散地（傍晚開始）',must:'烤起司年糕串、炙燒焗烤龍蝦',price:'₩2,000~',sub:'明洞站',exit:'6號出口主步行街',map:'명동 야시장'},
+  {id:50,name:'紅豆家 (팥고당)',kr:'팥고당',area:'明洞',cat:'dessert',emoji:'🫘',desc:'傳統韓式紅豆甜點飲料',must:'爆漿紅豆鮮奶油麵包、紅豆雪冰',price:'₩6,000~',sub:'乙支路入口站',exit:'5號出口大樓內',map:'팥고당 을지로'},
+  {id:51,name:'祖傳三代馬鈴薯排骨湯',kr:'조부대감자탕',area:'聖水洞',cat:'soup',emoji:'🍲',desc:'白鐘元大推、24小時神店',must:'馬鈴薯排骨鍋、最後加點疙瘩與炒飯',price:'₩14,000~',sub:'聖水站',exit:'4號出口步行3分鐘',map:'조부대감자탕 성수'},
+  {id:52,name:'陵洞水芹菜',kr:'능동미나리',area:'聖水洞',cat:'soup',emoji:'🍲',desc:'米其林必比登推薦清爽系',must:'水芹牛骨湯飯、水芹生牛肉拌飯',price:'₩14,000~',sub:'聖水站',exit:'4號出口步行4分鐘',map:'능동미나리 성수'},
+  {id:53,name:'Gogong (고공)',kr:'고공',area:'聖水洞',cat:'pork',emoji:'🐷',desc:'咖啡廳質感烤肉店',must:'熟成豬五花、現切帶骨梅花肉',price:'₩18,000~',sub:'聖水站',exit:'3號出口步行5分鐘',map:'고공 성수'},
+  {id:54,name:'ZESTY SALOON 聖水',kr:'제스티살룬 성수',area:'聖水洞',cat:'noodles',emoji:'🍔',desc:'超人氣美式創意漢堡',must:'芥末蝦肉瀑布漢堡 (Wasabi Shrimp)',price:'₩16,000~',sub:'纛島站',exit:'8號出口步行6分鐘',map:'제스티살룬 성수'},
+  {id:55,name:'烤黨 (당산오돌성수)',kr:'당산오돌 성수',area:'聖水洞',cat:'pork',emoji:'🐷',desc:'特殊部位豬肉燒烤',must:'珍貴豬後頸肉 (Pork Jowl)、帶皮五花',price:'₩20,000~',sub:'聖水站',exit:'4號出口步行5分鐘',map:'당산오돌 성수'},
+  {id:56,name:'蕎麥食堂',kr:'소바식당',area:'聖水洞',cat:'seafood',emoji:'🦐',desc:'精緻日式韓風排隊簡餐',must:'甘甜全隻醬油蝦蕎麥冷麵',price:'₩18,000~',sub:'纛島站',exit:'7號出口步行4分鐘',map:'소바식당 뚝섬'},
+  {id:57,name:'大林倉庫 (Daelim Changgo)',kr:'대림창고',area:'聖水洞',cat:'cafe',emoji:'☕',desc:'聖水洞元祖、工廠藝廊咖啡',must:'自家烘焙手沖、草莓奶油蛋糕',price:'₩7,000~',sub:'聖水站',exit:'3號出口步行4分鐘',map:'대림창고 성수'},
+  {id:58,name:'Cafe Onion 聖水店',kr:'카페오니언 성수',area:'聖水洞',cat:'cafe',emoji:'🥐',desc:'工業廢墟風麵包聖地',must:'經典糖粉枕頭麵公 (Pandoro)',price:'₩5,500~',sub:'聖水站',exit:'2號出口步行2分鐘',map:'카페오니언 성수'},
+  {id:59,name:'Nudake 聖水店',kr:'누데이크 성수',area:'聖水洞',cat:'dessert',emoji:'🍰',desc:'Gentle Monster旗下前衛甜點',must:'Peak墨黑熔岩抹茶可頌蛋糕',price:'₩12,000~',sub:'聖水站',exit:'4號出口步行5分鐘',map:'누데이크 성수'},
+  {id:60,name:'Camel Cafe 7號店',kr:'카멜커피 7호점',area:'聖水洞',cat:'cafe',emoji:'☕',desc:'復古英倫風、濃郁系咖啡',must:'Camel Coffee（招牌微甜厚奶蓋）',price:'₩6,500~',sub:'聖水站',exit:'4號出口步行6分鐘',map:'카멜커피 7호점 성수'},
+  {id:61,name:'Tongue Planet (텅플래닛)',kr:'텅플래닛',area:'聖水洞',cat:'dessert',emoji:'👅',desc:'奇幻超現實視覺系甜點咖啡',must:'大舌頭造型蛋糕、繽紛水果氣泡',price:'₩15,000~',sub:'聖水站',exit:'3號出口大樓2F',map:'텅플래닛 성수'},
+  {id:62,name:'Mellower (멜로워)',kr:'멜로워',area:'聖水洞',cat:'cafe',emoji:'☕',desc:'冠軍咖啡師坐鎮設計感店面',must:'糖霜熔岩可頌、髒髒拿鐵',price:'₩7,500~',sub:'聖水站',exit:'4號出口步行5分鐘',map:'멜로워 성수'},
+  {id:63,name:'自然島鹽麵包',kr:'자연도소금빵',area:'聖水洞',cat:'cafe',emoji:'🥖',desc:'爆紅街頭點心（每天出爐6次）',must:'四入剛出爐奶油鹽可頌組合',price:'₩3,000~',sub:'聖水站',exit:'3號出口步行4分鐘',map:'자연도소금빵 성수'},
+  {id:64,name:'天上家屋 (Chonanggaok)',kr:'천앙가옥',area:'聖水洞',cat:'cafe',emoji:'🏠',desc:'聖水聯邦頂樓玻璃屋咖啡',must:'楓糖肉桂捲、白奶油冷泡咖啡',price:'₩8,000~',sub:'聖水站',exit:'3號出口步行7分鐘',map:'천앙가옥 성수'},
+  {id:65,name:'Index Caramel',kr:'인덱스카라멜',area:'聖水洞',cat:'dessert',emoji:'🍮',desc:'手工藝頂級生焦糖點心',must:'綜合生焦糖禮盒、焦糖拿鐵',price:'₩5,000~',sub:'聖水聯邦',exit:'內1F',map:'인덱스카라멜 성수'},
+  {id:66,name:'Super Matcha 聖水',kr:'수퍼말차 성수',area:'聖水洞',cat:'cafe',emoji:'🍵',desc:'現代風現刷無糖抹茶',must:'抹茶草莓拿鐵、抹茶軟冰淇淋',price:'₩6,500~',sub:'纛島站',exit:'8號出口步行5分鐘',map:'수퍼말차 성수'},
+  {id:67,name:'爺爺工廠 (Grandfather)',kr:'그랜드파더',area:'聖水洞',cat:'cafe',emoji:'🌳',desc:'有樹屋的巨型複合藝術空間',must:'窯烤松露披薩、冰美式',price:'₩12,000~',sub:'聖水站',exit:'3號出口步行6分鐘',map:'그랜드파더 성수'},
+  {id:68,name:'Lowide Cafe',kr:'로와이드카페',area:'聖水洞',cat:'cafe',emoji:'☕',desc:'簡約服飾複合式烘焙店',must:'抹茶磅蛋糕、各式手工鹽可頌',price:'₩6,000~',sub:'首爾林站',exit:'5號出口步行5分鐘',map:'로와이드 서울숲'},
+  {id:69,name:"Teddy's Oven",kr:"테디스오븐",area:'聖水洞',cat:'dessert',emoji:'🐻',desc:'法式鄉村莊園風小熊下午茶',must:'小熊造型國王派、小熊拿鐵',price:'₩8,000~',sub:'首爾林站',exit:'5號出口步行6分鐘',map:'테디스오븐 서울숲'},
+  {id:70,name:'Scène (쎈느)',kr:'쎈느',area:'聖水洞',cat:'dessert',emoji:'🍋',desc:'白色巨型地標、時尚品牌愛店',must:'手工檸檬塔、現烤可麗露',price:'₩8,000~',sub:'聖水站',exit:'4號出口步行3分鐘',map:'쎈느 성수'},
+  {id:71,name:'曉月 (소월)',kr:'소월',area:'聖水洞',cat:'noodles',emoji:'🍜',desc:'中式創意料理、在地排隊店',must:'辣雞肉撈麵、東坡肉飯',price:'₩15,000~',sub:'纛島站',exit:'6號出口步行4分鐘',map:'소월 뚝섬'},
+  {id:72,name:'聖水烤腸 (성수노루)',kr:'성수노루',area:'聖水洞',cat:'offal',emoji:'🫀',desc:'復古高質感牛腸專賣店',must:'綜合炭烤牛腸拼盤、牛胃大醬湯',price:'₩25,000~',sub:'聖水站',exit:'4號出口步行5分鐘',map:'성수노루'},
+  {id:73,name:'DOOR to 聖水',kr:'도어투성수',area:'聖水洞',cat:'noodles',emoji:'🍺',desc:'GS25高端概念便利店小吃',must:'現榨生啤酒、現炸炸雞與熟食吧',price:'₩5,000~',sub:'聖水站',exit:'4號出口演武場街',map:'도어투성수'},
+  {id:74,name:'Bonanza Coffee',kr:'보난자커피 성수',area:'聖水洞',cat:'cafe',emoji:'☕',desc:'來自柏林的三大精品咖啡',must:'經典燕麥拿鐵、現烤磅蛋糕',price:'₩7,500~',sub:'纛島站',exit:'8號出口步行3分鐘',map:'보난자커피 성수'},
+  {id:75,name:'Dior Cafe 聖水',kr:'디올카페 성수',area:'聖水洞',cat:'cafe',emoji:'💎',desc:'奢華一線品牌期間限定下午茶',must:'迪奧經典印花拿鐵、法式午茶套餐',price:'₩18,000~',sub:'聖水站',exit:'4號出口（需提前預約）',map:'디올카페 성수'},
+  {id:76,name:'一片里脊 弘大總店',kr:'일편등심 홍대',area:'弘大',cat:'beef',emoji:'🥩',desc:'韓牛最高規格、明星朝聖店',must:'熟成1++頂級韓牛拼盤、生牛肉',price:'₩80,000~',sub:'弘大入口站',exit:'8號出口步行3分鐘',map:'일편등심 홍대'},
+  {id:77,name:'小豬存錢筒',kr:'돼지저금통',area:'弘大',cat:'pork',emoji:'🐷',desc:'25年老字號石頭烤肉',must:'天然玉石烤五花肉、烤豬頸肉',price:'₩18,000~',sub:'弘大入口站',exit:'8號出口步行3分鐘',map:'돼지저금통 홍대'},
+  {id:78,name:'胖胖豬頰肉',kr:'통통돼지뽈살',area:'弘大',cat:'pork',emoji:'🐷',desc:'在地熱門特殊部位烤肉',must:'特製調味秘製豬頰肉',price:'₩20,000~',sub:'弘大入口站',exit:'9號出口步行4分鐘',map:'통통돼지뽈살 홍대'},
+  {id:79,name:'申美京辣炒雞排',kr:'신미경닭갈비',area:'弘大',cat:'noodles',emoji:'🌶️',desc:'弘大最強春川雞排老店',must:'奶酪火鍋雙色起司辣炒雞排',price:'₩15,000~',sub:'弘大入口站',exit:'9號出口步行6分鐘',map:'신미경닭갈비 홍대'},
+  {id:80,name:'豬腳小姐 弘大總店',kr:'미쓰족발 홍대',area:'弘大',cat:'trotters',emoji:'🦵',desc:'爆量蒜泥豬腳鼻祖',must:'大蒜豬腳、免費送油醋沙拉與麵湯',price:'₩22,000~',sub:'弘大入口站',exit:'9號出口步行3分鐘',map:'미쓰족발 홍대'},
+  {id:81,name:'百年百歲土種蔘雞湯',kr:'백년백세토종삼계탕',area:'弘大',cat:'soup',emoji:'🍲',desc:'連續多年米其林指南推薦',must:'山蔘培養根黑蒜蔘雞湯、炸人蔘',price:'₩23,000~',sub:'弘大入口站',exit:'9號出口步行5分鐘',map:'백년백세토종삼계탕 홍대'},
+  {id:82,name:'橋村炸雞 弘大',kr:'교촌치킨 홍대',area:'弘大',cat:'chicken',emoji:'🍗',desc:'訪韓必吃炸雞之王',must:'大蒜醬油與香辣半半全雞組合',price:'₩20,000~',sub:'弘大入口站',exit:'9號出口步行6分鐘',map:'교촌치킨 홍대'},
+  {id:83,name:'BHC炸雞 弘大店',kr:'BHC치킨 홍대',area:'弘大',cat:'chicken',emoji:'🍗',desc:'年輕人最愛邪惡起司炸雞',must:'芝士爆漿炸雞、醬油風味炸雞',price:'₩20,000~',sub:'弘大入口站',exit:'9號出口步行4分鐘',map:'BHC치킨 홍대'},
+  {id:84,name:'Egg Drop 弘大店',kr:'에그드랍 홍대',area:'弘大',cat:'noodles',emoji:'🥚',desc:'爆漿滑蛋網美厚吐司早餐',must:'大蒜培根起司滑蛋吐司 (Garlic)',price:'₩6,500~',sub:'弘大入口站',exit:'9號出口步行3分鐘',map:'에그드랍 홍대'},
+  {id:85,name:'Isaac Toast 弘大西大門店',kr:'이삭토스트 홍대',area:'弘大',cat:'noodles',emoji:'🍞',desc:'鐵板現煎甜奶油吐司老招牌',must:'烤肉Special吐司、火腿起司蛋',price:'₩4,000~',sub:'弘大入口站',exit:'9號出口（靠近弘大正門）',map:'이삭토스트 홍대'},
+  {id:86,name:'雪冰 (Sulbing) 弘大店',kr:'설빙 홍대',area:'弘大',cat:'dessert',emoji:'🍧',desc:'韓國第一連鎖傳統冰品甜點',must:'招牌黃豆粉麻糬雪冰、季節草莓冰',price:'₩9,000~',sub:'弘大入口站',exit:'9號出口步行2分鐘',map:'설빙 홍대'},
+  {id:87,name:'風川鰻魚',kr:'풍천장어',area:'弘大',cat:'seafood',emoji:'🐟',desc:'炭火現烤高能量活淡水鰻魚',must:'炭烤純原味巨型鰻魚（店員代烤）',price:'₩35,000~',sub:'弘大入口站',exit:'2號出口步行5分鐘',map:'풍천장어 홍대'},
+  {id:88,name:'弘益醬蟹',kr:'홍익게장',area:'弘大',cat:'seafood',emoji:'🦀',desc:'超狂平價醬油螃蟹吃到飽',must:'醬油蟹+辣醬蟹+花蟹湯無限續套餐',price:'₩30,000~',sub:'弘大入口站',exit:'1號出口步行8分鐘',map:'홍익게장 홍대'},
+  {id:89,name:'給肉的男子',kr:'돈주는남자',area:'弘大',cat:'pork',emoji:'🐷',desc:'濟州島帶皮黑豬肉專賣',must:'濟州黑五花肉配特製鯷魚醬汁',price:'₩22,000~',sub:'弘大入口站',exit:'9號出口步行6分鐘',map:'돈주는남자 홍대'},
+  {id:90,name:'二代祖馬鈴薯排骨湯',kr:'이대조감자탕',area:'弘大',cat:'soup',emoji:'🍲',desc:'弘大元老級大骨湯名店',must:'乾白菜馬鈴薯豬骨鍋',price:'₩13,000~',sub:'弘大入口站',exit:'2號出口步行2分鐘',map:'이대조감자탕 홍대'},
+  {id:91,name:'弘大氏雙頭鷹',kr:'홍대씨부엉',area:'弘大',cat:'noodles',emoji:'🦉',desc:'浮誇系海鮮巨型辣炒年糕',must:'海鮮大八爪魚痛風辣炒年糕鍋',price:'₩20,000~',sub:'弘大入口站',exit:'9號出口步行5分鐘',map:'홍대씨부엉'},
+  {id:92,name:'Hawaii Shellfish 弘大店',kr:'하와이쉘피쉬 홍대',area:'弘大',cat:'seafood',emoji:'🦞',desc:'豪華綜合烤貝類海鮮',must:'雙層豪華烤貝組合、免費拉麵吃到飽',price:'₩30,000~',sub:'弘大入口站',exit:'9號出口步行6分鐘',map:'하와이쉘피쉬 홍대'},
+  {id:93,name:'裴德基烤腸',kr:'배떼기곱창',area:'弘大',cat:'offal',emoji:'🫀',desc:'邪惡宵夜 / 鐵板牛羊大腸',must:'雪花起司瀑布烤大腸',price:'₩25,000~',sub:'弘大入口站',exit:'8號出口步行4分鐘',map:'배떼기곱창 홍대'},
+  {id:94,name:'翁多來燉雞',kr:'옹다래찜닭',area:'弘大',cat:'noodles',emoji:'🍗',desc:'甜辣濃郁寬冬粉安東燉雞',must:'招牌起司安東燉雞、鍋巴飯',price:'₩16,000~',sub:'弘大入口站',exit:'9號出口步行5分鐘',map:'옹다래찜닭 홍대'},
+  {id:95,name:'組暴辣炒年糕',kr:'조폭떡볶이',area:'弘大',cat:'noodles',emoji:'🌶️',desc:'弘大傳奇流氓辣炒年糕街頭風',must:'辣炒年糕、酥脆綜合炸物、魚板串',price:'₩4,000~',sub:'弘大入口站',exit:'9號出口步行5分鐘',map:'조폭떡볶이 홍대'},
+  {id:96,name:"Randy's Donuts 延南店",kr:'랜디스도넛 연남',area:'弘大',cat:'dessert',emoji:'🍩',desc:'鋼鐵人最愛、美式超濃郁甜甜圈',must:'楓糖培根甜甜圈、香濃巧克力圈',price:'₩5,500~',sub:'弘大入口站',exit:'3號出口（延南洞區）',map:'랜디스도넛 연남'},
+  {id:97,name:'Cafe Layered 延南店',kr:'카페레이어드 연남',area:'弘大',cat:'dessert',emoji:'🫖',desc:'英式鄉村絕美司康城堡下午茶',must:'招牌伯爵茶司康、紅絲絨蛋糕',price:'₩10,000~',sub:'弘大入口站',exit:'3號出口步行8分鐘',map:'카페레이어드 연남'},
+  {id:98,name:'Antiques Coffee',kr:'앤티크커피',area:'弘大',cat:'cafe',emoji:'☕',desc:'爆紅極厚鮮奶油維也納咖啡',must:'Dirty Midnight 髒髒黑奶油咖啡',price:'₩7,500~',sub:'弘大入口站',exit:'3號出口步行4分鐘',map:'앤티크커피 연남'},
+  {id:99,name:'Butter Book 弘大店',kr:'버터북 홍대',area:'弘大',cat:'dessert',emoji:'🍩',desc:'馬卡龍色系文青手工甜甜圈',must:'爆漿香草卡士達手工甜甜圈、調味乳',price:'₩4,500~',sub:'弘大入口站',exit:'7號出口步行6分鐘',map:'버터북 홍대'},
+  {id:100,name:'Cafe Burano',kr:'카페부라노',area:'弘大',cat:'cafe',emoji:'🌅',desc:'弘大巨無霸美式韓風早午餐',must:'脆培根法式吐司組合、歐姆蛋捲',price:'₩12,000~',sub:'弘大入口站',exit:'1號出口步行5分鐘',map:'카페부라노 홍대'},
+];
+
+let currentArea='', currentCat='', currentSearch='';
+
+function render(){
+  const q=currentSearch.toLowerCase();
+  const filtered=restaurants.filter(r=>{
+    if(currentArea && r.area!==currentArea)return false;
+    if(currentCat && r.cat!==currentCat)return false;
+    if(q && !r.name.toLowerCase().includes(q) && !r.kr.toLowerCase().includes(q) && !r.must.toLowerCase().includes(q) && !r.sub.toLowerCase().includes(q) && !r.desc.toLowerCase().includes(q))return false;
+    return true;
+  });
+  const grid=document.getElementById('grid');
+  document.getElementById('countLabel').textContent=`顯示 ${filtered.length} / 100 家餐廳`;
+  if(!filtered.length){grid.innerHTML='<div class="no-result">😅 找不到符合條件的餐廳，試試調整篩選條件</div>';return;}
+  grid.innerHTML=filtered.map(r=>`
+<div class="card" data-area="${r.area}">
+  <div class="card-top">
+    <div class="card-num">${r.id}</div>
+    <div class="badges">
+      <span class="badge b-area">${r.area}</span>
+      <span class="badge b-cat">${catNames[r.cat]||r.cat}</span>
+    </div>
+  </div>
+  <div class="card-emoji">${r.emoji}</div>
+  <div class="card-name">${r.name}</div>
+  <div class="card-kr">${r.kr}</div>
+  <div class="card-desc">${r.desc}</div>
+  <div class="must">
+    <div class="must-t">⭐ 必點推薦</div>
+    <div class="must-v">${r.must} <span class="price">${r.price}</span></div>
+  </div>
+  <div class="card-foot">
+    <div class="subway"><span class="subway-icon">🚇</span><div><strong>${r.sub}</strong><br>${r.exit}</div></div>
+    <a class="map-btn" href="https://www.google.com/maps/search/${encodeURIComponent(r.map)}" target="_blank">📍 地圖</a>
+  </div>
+</div>`).join('');
+}
+
+function setArea(btn){
+  currentArea=btn.dataset.area;
+  document.querySelectorAll('.fb.area').forEach(b=>b.classList.toggle('active',b===btn));
+  render();
+}
+function setCat(btn){
+  currentCat=btn.dataset.cat;
+  document.querySelectorAll('.fb.cat').forEach(b=>b.classList.toggle('active',b===btn));
+  render();
+}
+function clearAll(){
+  currentArea='';currentCat='';currentSearch='';
+  document.getElementById('searchInput').value='';
+  document.querySelectorAll('.fb.area').forEach((b,i)=>b.classList.toggle('active',i===0));
+  document.querySelectorAll('.fb.cat').forEach((b,i)=>b.classList.toggle('active',i===0));
+  render();
+}
+document.getElementById('searchInput').addEventListener('input',e=>{
+  currentSearch=e.target.value;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
